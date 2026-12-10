@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحه الدخول | تبادل مهارات</title>
+    <link href="{{ url_for('static', filename='img/logo-mark.ico') }}" rel="icon">
+    {% include 'partials/head.html' %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='login/login.css') }}">
+</head>
+<body>
+    <button type="button" class="theme-toggle theme-toggle-floating" aria-label="تبديل الوضع الليلي والنهاري" title="الوضع الليلي / النهاري"><i class="fas fa-moon"></i></button>
+    <main class="auth-page">
+        <section class="auth-form-side">
+            <div class="auth-inner">
+                {% include 'partials/brand.html' %}
+
+                <div class="auth-head">
+                    <h1>صفحه الدخول</h1>
+                    <p>سجّل دخولك لمتابعة المهارات والكورسات وطلباتك.</p>
+                </div>
+
+                {% include 'partials/flash.html' %}
+
+                <form method="post" class="auth-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <div>
+                        <label class="form-label" for="email">الايميل</label>
+                        <div class="input-icon">
+                            <i class="far fa-envelope" aria-hidden="true"></i>
+                            <input class="form-control ltr-input" type="email" id="email" name="email" placeholder="example@mail.com" autocomplete="email" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="form-label" for="password">باسورد</label>
+                        <div class="input-icon">
+                            <i class="fas fa-lock" aria-hidden="true"></i>
+                            <input class="form-control ltr-input" type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required>
+                            <button type="button" class="password-toggle" data-toggle-password="password" aria-label="إظهار كلمة المرور"><i class="far fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-brand btn-lg w-100">دخول</button>
+                </form>
+
+                <p class="auth-switch">
+                    <a href="{{ url_for('register') }}">ليس معك اكونت \ سجل دخول</a>
+                </p>
+            </div>
+        </section>
+
+        <aside class="auth-panel" aria-hidden="true">
+            <div class="auth-panel-inner">
+                <img class="auth-panel-logo" src="{{ url_for('static', filename='img/logo.png') }}" alt="">
+                <h2>كل شخص يعرف شيئاً<br>يستحق أن يُعلَّم.</h2>
+                <p>انضم إلى مجتمع تبادل مهارات وشارك ما تعرفه، وتعلّم ما تحتاجه.</p>
+            </div>
+        </aside>
+    </main>
+
+    {% include 'partials/scripts.html' %}
+    <script src="{{ url_for('static', filename='login/login.js') }}"></script>
+</body>
+</html>

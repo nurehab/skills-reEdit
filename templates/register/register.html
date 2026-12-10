@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل دخول | تبادل مهارات</title>
+    <link href="{{ url_for('static', filename='img/logo-mark.ico') }}" rel="icon">
+    {% include 'partials/head.html' %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='register/register.css') }}">
+</head>
+<body>
+    <button type="button" class="theme-toggle theme-toggle-floating" aria-label="تبديل الوضع الليلي والنهاري" title="الوضع الليلي / النهاري"><i class="fas fa-moon"></i></button>
+    <main class="auth-page">
+        <section class="auth-form-side">
+            <div class="auth-inner">
+                {% include 'partials/brand.html' %}
+
+                <div class="auth-head">
+                    <h1>صفحه تسجيل الدخول</h1>
+                    <p>دقيقة واحدة وتبدأ في تبادل المهارات. الانضمام مجاني بالكامل.</p>
+                </div>
+
+                {% include 'partials/flash.html' %}
+
+                <form method="post" class="auth-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <div>
+                        <label class="form-label" for="name">اسمك</label>
+                        <div class="input-icon">
+                            <i class="far fa-user" aria-hidden="true"></i>
+                            <input class="form-control" type="text" id="name" name="name" placeholder="اسمك" autocomplete="name" required>
+                        </div>
+                    </div>
+                    <div class="field-row">
+                        <div>
+                            <label class="form-label" for="email">الايميل</label>
+                            <div class="input-icon">
+                                <i class="far fa-envelope" aria-hidden="true"></i>
+                                <input class="form-control ltr-input" type="email" id="email" name="email" placeholder="name@mail.com" autocomplete="email" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="form-label" for="phone">رقمك</label>
+                            <div class="input-icon">
+                                <i class="fas fa-mobile-alt" aria-hidden="true"></i>
+                                <input class="form-control ltr-input" type="text" id="phone" name="phone" placeholder="01xxxxxxxxx" autocomplete="tel" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="form-label" for="password">باسورد</label>
+                        <div class="input-icon">
+                            <i class="fas fa-lock" aria-hidden="true"></i>
+                            <input class="form-control ltr-input" type="password" id="password" name="password" placeholder="••••••••" autocomplete="new-password" required>
+                            <button type="button" class="password-toggle" data-toggle-password="password" aria-label="إظهار كلمة المرور"><i class="far fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-brand btn-lg w-100">سجل دخول</button>
+                </form>
+
+                <p class="auth-switch">
+                    <a href="{{ url_for('login') }}">صفحه الدخول</a>
+                </p>
+            </div>
+        </section>
+
+        <aside class="auth-panel" aria-hidden="true">
+            <div class="auth-panel-inner">
+                <img class="auth-panel-logo" src="{{ url_for('static', filename='img/logo.png') }}" alt="">
+                <h2>انضم، علّم، وتعلّم.</h2>
+                <p>انشر ما تجيده، واكتشف مهارات وكورسات يشاركها أعضاء المجتمع. لا رسوم ولا اشتراكات.</p>
+            </div>
+        </aside>
+    </main>
+
+    {% include 'partials/scripts.html' %}
+    <script src="{{ url_for('static', filename='register/register.js') }}"></script>
+</body>
+</html>

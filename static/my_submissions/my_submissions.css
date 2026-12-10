@@ -1,0 +1,134 @@
+/* My submissions: filter pills + one card holding the request rows */
+
+.list-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.request-list {
+    overflow: hidden;
+}
+
+.request-row {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr) auto;
+    gap: 18px;
+    align-items: center;
+    padding: 18px 20px;
+}
+
+.request-row + .request-row {
+    border-top: 1px solid var(--ink-200);
+}
+
+.request-thumb {
+    width: 76px;
+    height: 76px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--lav-2);
+    color: var(--ink-300);
+    font-size: 1.4rem;
+}
+
+.request-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.request-main {
+    display: grid;
+    justify-items: start;
+    gap: 4px;
+    min-width: 0;
+}
+
+.request-main h2 {
+    margin: 2px 0 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.request-description {
+    margin: 0;
+    color: var(--ink-500);
+    font-size: 13.5px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.request-meta {
+    display: grid;
+    justify-items: end;
+    gap: 6px;
+    text-align: left;
+}
+
+.request-date,
+.request-reviewed {
+    color: var(--ink-500);
+    font-size: 12.5px;
+}
+
+.request-actions {
+    grid-column: 2 / -1;
+}
+
+.rejection-note {
+    width: 100%;
+    margin-top: 6px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: var(--danger-50);
+    color: var(--bad-ink);
+    font-size: 13.5px;
+}
+
+.deleted-note {
+    background: var(--ink-100);
+    color: var(--ink-700);
+}
+
+.status-pill--deleted {
+    color: var(--ink-700);
+    background: var(--ink-200);
+}
+
+.request-row[data-status="deleted"] .request-main h2 {
+    color: var(--ink-500);
+    text-decoration: line-through;
+}
+
+.filter-empty {
+    margin: 0;
+    padding: 2rem;
+    text-align: center;
+    color: var(--ink-500);
+    font-weight: 600;
+}
+
+@media (max-width: 575.98px) {
+    .request-row {
+        grid-template-columns: 60px minmax(0, 1fr);
+    }
+
+    .request-thumb {
+        width: 60px;
+        height: 60px;
+    }
+
+    .request-meta {
+        grid-column: 2;
+        justify-items: start;
+        text-align: right;
+    }
+}

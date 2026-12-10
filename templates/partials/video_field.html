@@ -1,0 +1,38 @@
+{# Video input: no video / a link / a file from the device. Used by «أضف مهارة / كورس», «إضافة دورة» and the profile.
+   Expects `form.video_link` (optional); optional `current_url`, `current_path` (the saved video, when editing).
+   Pages that include it also load common/video_field.js. #}
+{% set has_current = current_url or current_path %}
+{% set mode = request.form.get('video_mode') or ('keep' if has_current else 'none') %}
+<div class="video-field" data-video-field>
+    <div class="video-modes" role="radiogroup" aria-label="الفيديو">
+        {% if has_current %}
+            <label><input type="radio" name="video_mode" value="keep" {{ 'checked' if mode == 'keep' }}><span><i class="fas fa-check"></i> الفيديو الحالي</span></label>
+        {% endif %}
+        <label><input type="radio" name="video_mode" value="none" {{ 'checked' if mode == 'none' }}><span><i class="fas fa-ban"></i> {{ 'شيل الفيديو' if has_current else 'من غير فيديو' }}</span></label>
+        <label><input type="radio" name="video_mode" value="link" {{ 'checked' if mode == 'link' }}><span><i class="fas fa-link"></i> رابط</span></label>
+        <label><input type="radio" name="video_mode" value="file" {{ 'checked' if mode == 'file' }}><span><i class="fas fa-upload"></i> من جهازك</span></label>
+    </div>
+
+    {% if has_current %}
+        <div class="video-pane" data-pane="keep">
+            {% with video_url=current_url, video_path=current_path %}{% include 'partials/video_player.html' %}{% endwith %}
+        </div>
+    {% endif %}
+
+    <div class="video-pane" data-pane="link">
+        <label class="form-label" for="video_link">رابط الفيديو</label>
+        <input class="form-control ltr-input" type="url" id="video_link" name="video_link" maxlength="500"
+               value="{{ (form.video_link if form and form.video_link else '') if mode == 'link' or not current_path else '' }}" placeholder="https://youtube.com/watch?v=… أو https://vimeo.com/…">
+        <div class="form-hint">روابط يوتيوب وفيميو بتشتغل جوه الموقع على طول، وأي رابط تاني بيظهر كزرار «شاهد الفيديو».</div>
+    </div>
+
+    <div class="video-pane" data-pane="file">
+        <label class="video-drop" for="video_file">
+            <span class="video-drop-icon"><i class="fas fa-film"></i></span>
+            <span class="video-drop-text"><b data-video-label>{{ 'اختار فيديو جديد بدل الحالي' if current_path else 'اختار فيديو من جهازك' }}</b><small>MP4, MOV, WEBM, OGG — حتى 50 ميجابايت</small></span>
+        </label>
+        <input class="visually-hidden" type="file" id="video_file" name="video_file" accept=".mp4,.m4v,.mov,.webm,.ogg,.ogv,video/mp4,video/quicktime,video/webm,video/ogg">
+        <div class="video-error" data-video-error role="alert" hidden></div>
+        <video class="video-preview" data-video-preview controls playsinline hidden></video>
+    </div>
+</div>

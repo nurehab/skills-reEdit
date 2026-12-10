@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <title>أضف مهارة أو كورس | تبادل مهارات</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="{{ url_for('static', filename='img/logo-mark.ico') }}" rel="icon">
+    {% include 'partials/head.html' %}
+    <link href="{{ url_for('static', filename='common/site.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='submit/submit.css') }}" rel="stylesheet">
+</head>
+
+<body>
+    {% include 'partials/navbar.html' %}
+
+    <main class="container">
+        <header class="page-head">
+            <nav aria-label="breadcrumb">
+                <ol class="crumbs">
+                    <li><a href="{{ url_for('my_submissions') }}">طلباتي</a></li>
+                    <li aria-current="page">أضف مهارة / كورس</li>
+                </ol>
+            </nav>
+            <h1>شارك مهارة أو كورس مع المجتمع</h1>
+            <p>أرسل طلبك وسيراجعه المشرف قبل نشره على المنصة.</p>
+        </header>
+
+        <div class="submit-layout section-tight">
+            <div class="submit-card surface-card">
+                {% include 'partials/flash.html' %}
+
+                <form method="POST" action="{{ url_for('submit') }}" enctype="multipart/form-data" class="submit-form" id="submitForm">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                    <fieldset>
+                        <legend class="form-label">ماذا تريد أن تضيف؟</legend>
+                        <div class="type-options">
+                            <label class="type-option">
+                                <input type="radio" name="submission_type" value="skill" required
+                                       {% if form.submission_type == 'skill' %}checked{% endif %}>
+                                <span class="type-option-body">
+                                    <span class="type-option-icon"><i class="fas fa-lightbulb"></i></span>
+                                    <span>
+                                        <span class="type-option-title">مهارة</span>
+                                        <span class="type-option-text">خبرة عملية تريد تعليمها للآخرين</span>
+                                    </span>
+                                </span>
+                            </label>
+                            <label class="type-option">
+                                <input type="radio" name="submission_type" value="course" required
+                                       {% if form.submission_type == 'course' %}checked{% endif %}>
+                                <span class="type-option-body">
+                                    <span class="type-option-icon"><i class="fas fa-book-open"></i></span>
+                                    <span>
+                                        <span class="type-option-title">كورس</span>
+                                        <span class="type-option-text">محتوى تعليمي منظم أو سلسلة دروس</span>
+                                    </span>
+                                </span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <div>
+                        <label class="form-label" for="title">العنوان</label>
+                        <input class="form-control" type="text" id="title" name="title" maxlength="120" required
+                               value="{{ form.title }}" placeholder="مثال: أساسيات التصميم الجرافيكي">
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="description">الوصف</label>
+                        <textarea class="form-control" id="description" name="description" rows="5" maxlength="2000" required
+                                  placeholder="اشرح ماذا سيتعلم الآخرون، ولمن يناسب هذا المحتوى">{{ form.description }}</textarea>
+                        <div class="form-hint form-hint-row"><span>اكتب وصفاً واضحاً ومختصراً</span><span><span id="descriptionCount">0</span> / 2000</span></div>
+                    </div>
+
+                    <fieldset>
+                        <legend class="form-label">الفيديو <span class="optional">(اختياري)</span></legend>
+                        {% include 'partials/video_field.html' %}
+                    </fieldset>
+
+                    <div>
+                        <label class="form-label" for="image">الصورة</label>
+                        <label class="upload-zone" for="image" id="uploadZone">
+                            <span class="upload-icon" id="uploadIcon"><i class="far fa-image"></i></span>
+                            <img class="upload-preview" id="imagePreview" alt="" hidden>
+                            <span class="upload-text">
+                                <b>اختر صورة</b>
+                                <small>PNG, JPG, GIF, WEBP — حتى 5 ميجابايت</small>
+                            </span>
+                        </label>
+                        <input class="visually-hidden" type="file" id="image" name="image" required
+                               accept=".png,.jpg,.jpeg,.gif,.webp,image/png,image/jpeg,image/gif,image/webp">
+                        <div class="form-error" id="imageError" role="alert" hidden></div>
+                    </div>
+
+                    <div class="submit-actions">
+                        <button type="submit" class="btn btn-brand btn-lg"><i class="fas fa-paper-plane"></i> إرسال الطلب</button>
+                        <a href="{{ url_for('my_submissions') }}" class="btn btn-outline btn-lg">إلغاء</a>
+                    </div>
+                </form>
+            </div>
+
+            <aside class="submit-side">
+                <p class="preview-label">معاينة البطاقة كما ستظهر بعد الموافقة</p>
+                <article class="preview-card surface-card" aria-live="polite">
+                    <div class="preview-cover" id="previewCover">
+                        <img id="previewImage" alt="" hidden>
+                        <i class="fas fa-lightbulb preview-cover-icon" id="previewIcon"></i>
+                        <span class="preview-type" id="previewType">النوع</span>
+                    </div>
+                    <div class="preview-body">
+                        <h3 id="previewTitle">عنوان الطلب</h3>
+                        <p id="previewDescription">سيظهر الوصف هنا ليقرأه الأعضاء.</p>
+                    </div>
+                </article>
+
+                <div class="tips-card surface-card">
+                    <h3><i class="fas fa-info-circle"></i> نصائح لطلب يُقبل أسرع</h3>
+                    <ul>
+                        <li>اكتب عنواناً واضحاً يصف المحتوى.</li>
+                        <li>اذكر ما سيتعلمه الآخرون ولمن يناسب.</li>
+                        <li>اختر صورة معبّرة وواضحة.</li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    {% include 'partials/footer.html' %}
+
+    {% include 'partials/scripts.html' %}
+    <script src="{{ url_for('static', filename='common/video_field.js') }}"></script>
+    <script src="{{ url_for('static', filename='submit/submit.js') }}"></script>
+</body>
+
+</html>

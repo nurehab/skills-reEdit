@@ -1,0 +1,61 @@
+<footer class="site-footer">
+    <div class="container">
+        <div class="row gx-4 gy-5">
+            <div class="col-lg-4">
+                {% with brand_class='footer-brand' %}{% include 'partials/brand.html' %}{% endwith %}
+                <h5 class="footer-heading mt-4">تعلّم مع منصة تبادل مهارات</h5>
+                <p class="footer-text">نسعى لبناء جيل مبدع ومتعلم من خلال الأنشطة والبرامج التفاعلية.</p>
+            </div>
+
+            <div class="col-sm-6 col-lg-2 offset-lg-1">
+                <h5 class="footer-heading">جميع اللينكات</h5>
+                <ul class="footer-links">
+                    <li><a href="{{ url_for('index') }}">الصفحه الرئيسيه</a></li>
+                    <li><a href="{{ url_for('about') }}">ماذا نقدم</a></li>
+                    <li><a href="{{ url_for('project') }}">المهارات والكورسات</a></li>
+                </ul>
+            </div>
+
+            <div class="col-sm-6 col-lg-2">
+                <h5 class="footer-heading">حسابي</h5>
+                <ul class="footer-links">
+                    {% if session.get('is_admin') %}
+                        <li><a href="{{ url_for('admin_dashboard') }}">لوحة التحكم</a></li>
+                    {% elif session.get('user_id') %}
+                        <li><a href="{{ url_for('submit') }}">أضف مهارة / كورس</a></li>
+                        <li><a href="{{ url_for('my_submissions') }}">طلباتي</a></li>
+                    {% else %}
+                        <li><a href="{{ url_for('login') }}">صفحه الدخول</a></li>
+                        <li><a href="{{ url_for('register') }}">إنشاء حساب</a></li>
+                    {% endif %}
+                    {% if session.get('user_id') %}
+                        <li><a href="{{ url_for('logout') }}">تسجيل الخروج</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+
+            <div class="col-lg-3">
+                <h5 class="footer-heading">العنوان</h5>
+                <ul class="footer-contact">
+                    <li><i class="fa fa-map-marker-alt"></i><span>Alexandria - 45</span></li>
+                    <li><i class="fa fa-phone-alt"></i><span dir="ltr">01227418893</span></li>
+                    <li><i class="fa fa-envelope"></i><span>sandy@gmail.com</span></li>
+                </ul>
+                <div class="footer-social">
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container">
+            <span>© ٢٠٢٦ تبادل مهارات</span>
+            <span>تبادل مهارة بمهارة</span>
+        </div>
+    </div>
+</footer>
+
+<a href="#" class="back-to-top" aria-label="العودة للأعلى"><i class="fa fa-arrow-up"></i></a>

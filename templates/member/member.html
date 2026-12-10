@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <title>{{ person['name'] }} | تبادل مهارات</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="{{ url_for('static', filename='img/logo-mark.ico') }}" rel="icon">
+    {% include 'partials/head.html' %}
+    <link href="{{ url_for('static', filename='common/site.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='member/member.css') }}" rel="stylesheet">
+</head>
+<body>
+    {% include 'partials/navbar.html' %}
+    {% set first_name = person['name'].split()[0] %}
+    {% set phone_visible = person['phone'] and (person['show_phone'] or is_me or session.get('is_admin')) %}
+    {% set offered = person['skills_offered'] | skill_list %}
+    {% set wanted = person['skills_wanted'] | skill_list %}
+
+    <main class="container">
+        <ol class="crumbs crumbs-top" aria-label="breadcrumb">
+            <li><a href="{{ url_for('index') }}">الرئيسية</a></li>
+            <li><a href="{{ url_for('members') }}">الأعضاء</a></li>
+            <li aria-current="page">{{ person['name'] }}</li>
+        </ol>
+
+        <div class="page-flash">{% include 'partials/flash.html' %}</div>
+
+        <div class="profile-layout">
+            <aside class="profile-card surface-card">
+                <div class="profile-cover field-cover--{{ person['id'] % 4 }}"></div>
+                <span class="avatar profile-avatar">
+                    {% if person['avatar_path'] %}<img src="{{ person['avatar_path'] | image_url }}" alt="{{ person['name'] }}">{% else %}{{ person['name'] | initials }}{% endif %}
+                </span>
+                <h1>{{ person['name'] }}</h1>
+                {% if person['city'] %}<p class="profile-headline"><i class="fas fa-map-marker-alt"></i> {{ person['city'] }}</p>{% endif %}
+                {% if published %}<a href="#shared" class="chip chip-field"><i class="fas fa-award"></i> شارك {{ published|length }} في المهارات والكورسات</a>{% endif %}
+
+                <dl class="profile-facts">
+                    <div><dt>بيعلّم</dt><dd>{{ offered|length }}</dd></div>
+                    <div><dt>عايز يتعلّم</dt><dd>{{ wanted|length }}</dd></div>
+                </dl>
+
+                {% if is_me %}
+                    <a href="{{ url_for('profile') }}" class="btn btn-brand btn-lg w-100"><i class="fas fa-pen"></i> عدّل ملفي</a>
+                    <p class="me-note">ده شكل ملفك عند الأعضاء التانيين.</p>
+                {% else %}
+                    <div class="contact-list">
+                        {% if phone_visible %}
+                            <a href="https://wa.me/{{ person['phone'] | whatsapp }}" class="btn btn-brand btn-lg w-100" target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-whatsapp"></i> كلّم {{ first_name }} واتساب
+                            </a>
+                            <a href="tel:{{ person['phone'] | replace(' ', '') }}" class="btn btn-outline w-100"><i class="fas fa-phone-alt"></i> <span class="ltr">{{ person['phone'] }}</span></a>
+                        {% endif %}
+                        <a href="mailto:{{ person['email'] }}" class="btn btn-outline w-100"><i class="far fa-envelope"></i> <span class="ltr">{{ person['email'] }}</span></a>
+                    </div>
+                    {% if not phone_visible %}<p class="me-note">{{ first_name }} مخلّي رقمه مخفي، تقدر تتواصل بالإيميل.</p>{% endif %}
+                {% endif %}
+                {% if person['created_at'] %}<p class="since">على المنصة من <span class="ltr">{{ person['created_at'][:10] }}</span></p>{% endif %}
+            </aside>
+
+            <div class="profile-main">
+                {% if teaches_me or learns_from_me %}
+                    <section class="match-box">
+                        <h2><i class="fas fa-exchange-alt"></i> {{ 'تبادل مثالي بينكم!' if teaches_me and learns_from_me else 'في حاجة مشتركة بينكم' }}</h2>
+                        <div class="match-cols">
+                            {% if teaches_me %}<div><span>{{ first_name }} يقدر يعلّمك</span><p>{{ teaches_me|join('، ') }}</p></div>{% endif %}
+                            {% if learns_from_me %}<div><span>وانت تقدر تعلّمه</span><p>{{ learns_from_me|join('، ') }}</p></div>{% endif %}
+                        </div>
+                    </section>
+                {% endif %}
+
+                <section class="profile-section surface-card">
+                    <h2><span class="section-num">01</span> عن {{ first_name }}</h2>
+                    {% if person['bio'] %}<p class="profile-bio">{{ person['bio'] }}</p>{% else %}<p class="empty-line">{{ 'لسه ما كتبتش نبذة عنك.' if is_me else 'لسه ما كتبش نبذة.' }}</p>{% endif %}
+                </section>
+
+                <div class="skills-grid">
+                    <section class="profile-section surface-card">
+                        <h2><span class="section-num">02</span> بيعلّم</h2>
+                        {% if offered %}
+                            <ul class="skill-list">{% for s in offered %}<li class="{{ 'is-match' if s in teaches_me }}"><i class="fas fa-hand-holding-heart"></i> {{ s }}</li>{% endfor %}</ul>
+                        {% else %}<p class="empty-line">لسه ما كتبش مهارات.</p>{% endif %}
+                    </section>
+                    <section class="profile-section surface-card">
+                        <h2><span class="section-num">03</span> عايز يتعلّم</h2>
+                        {% if wanted %}
+                            <ul class="skill-list skill-list--want">{% for s in wanted %}<li><i class="fas fa-seedling"></i> {{ s }}</li>{% endfor %}</ul>
+                        {% else %}<p class="empty-line">لسه ما كتبش.</p>{% endif %}
+                    </section>
+                </div>
+
+                {% if person['video_url'] or person['video_path'] %}
+                    <section class="profile-section surface-card">
+                        <h2><span class="section-num">04</span> فيديو</h2>
+                        {% with video_url=person['video_url'], video_path=person['video_path'] %}{% include 'partials/video_player.html' %}{% endwith %}
+                    </section>
+                {% elif is_me %}
+                    <section class="profile-section surface-card add-video">
+                        <p><i class="fas fa-film"></i> ضيف فيديو قصير تعرّف فيه بنفسك أو تورّي مهارتك — رابط يوتيوب أو من جهازك.</p>
+                        <a href="{{ url_for('profile') }}#video_link" class="btn btn-outline btn-sm">ضيف فيديو</a>
+                    </section>
+                {% endif %}
+                {% if published %}
+                    <section class="profile-section surface-card" id="shared">
+                        <h2><span class="section-num">05</span> شاركه على المنصة</h2>
+                        <div class="shared-list">
+                            {% for item in published %}
+                                <a class="shared-item" href="{{ url_for('project') }}">
+                                    <img src="{{ item['image_path'] | image_url }}" alt="" loading="lazy">
+                                    <span><b>{{ item['name'] }}</b><small>{{ submission_types[item['content_type']] }}</small></span>
+                                </a>
+                            {% endfor %}
+                        </div>
+                    </section>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+
+    {% include 'partials/footer.html' %}
+    {% include 'partials/scripts.html' %}
+</body>
+</html>

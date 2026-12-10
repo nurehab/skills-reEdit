@@ -1,0 +1,53 @@
+{% set nav_items = [
+    ('index', 'الصفحه الرئيسيه'),
+    ('about', 'ماذا نقدم'),
+    ('project', 'المهارات والكورسات'),
+    ('members', 'الأعضاء'),
+] %}
+{# Submitting and tracking requests is for members only; the admin reviews them instead. #}
+{% if session.get('user_id') and not session.get('is_admin') %}
+    {% set nav_items = nav_items + [
+        ('submit', 'أضف مهارة / كورس'),
+        ('my_submissions', 'طلباتي'),
+    ] %}
+{% endif %}
+<nav class="site-nav navbar navbar-expand-xl sticky-top">
+    <div class="container">
+        {% include 'partials/brand.html' %}
+
+        <div class="nav-mobile-tools d-xl-none">
+            <button type="button" class="theme-toggle" aria-label="تبديل الوضع الليلي والنهاري" title="الوضع الليلي / النهاري"><i class="fas fa-moon"></i></button>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav"
+                    aria-controls="siteNav" aria-expanded="false" aria-label="القائمة">
+                <span class="fa fa-bars"></span>
+            </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="siteNav">
+            <ul class="navbar-nav nav-links">
+                {% for endpoint, label in nav_items %}
+                    {% set is_active = request.endpoint == endpoint or (endpoint == 'members' and request.endpoint == 'member') %}
+                    <li class="nav-item">
+                        <a href="{{ url_for(endpoint) }}"
+                           class="nav-link{% if is_active %} active{% endif %}"
+                           {% if is_active %}aria-current="page"{% endif %}>{{ label }}</a>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <div class="nav-actions">
+                <button type="button" class="theme-toggle d-none d-xl-inline-grid" aria-label="تبديل الوضع الليلي والنهاري" title="الوضع الليلي / النهاري"><i class="fas fa-moon"></i></button>
+                {% if session.get('user_name') %}
+                    <a href="{{ url_for('admin_dashboard') if session.get('is_admin') else url_for('profile') }}"
+                       class="user-chip{% if request.endpoint == 'profile' %} active{% endif %}" title="{{ 'لوحة التحكم' if session.get('is_admin') else 'ملفي الشخصي' }}">
+                        <span class="avatar" aria-hidden="true">{{ session['user_name'][:1] }}</span>
+                        <span>Hello, {{ session['user_name'] }}</span>
+                    </a>
+                {% endif %}
+                <a href="{{ url_for('logout') }}" class="btn btn-outline btn-sm">
+                    <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>

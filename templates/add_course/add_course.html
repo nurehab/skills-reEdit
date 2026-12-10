@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إضافة دورة جديدة | تبادل مهارات</title>
+    <link href="{{ url_for('static', filename='img/logo-mark.ico') }}" rel="icon">
+    {% include 'partials/head.html' %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='add_course/add_course.css') }}">
+</head>
+<body class="admin-body">
+    <div class="admin-shell">
+        {% include 'partials/admin_sidebar.html' %}
+
+        <div class="admin-content">
+            {% with page_title='إضافة دورة جديدة' %}{% include 'partials/admin_topbar.html' %}{% endwith %}
+
+            <main class="add-course-main">
+                <div class="form-card surface-card">
+                    <div class="form-card-head">
+                        <span class="form-icon"><i class="fas fa-plus"></i></span>
+                        <div>
+                            <h2>إضافة دورة جديدة</h2>
+                            <p>تُنشر الدورة مباشرة في صفحة المهارات والكورسات.</p>
+                        </div>
+                    </div>
+
+                    {% include 'partials/flash.html' %}
+
+                    <form method="POST" action="{{ url_for('add_course') }}" enctype="multipart/form-data" class="course-form">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <div>
+                            <label class="form-label" for="course_name">اسم الدورة:</label>
+                            <input class="form-control" type="text" id="course_name" name="course_name" required>
+                        </div>
+
+                        <div>
+                            <label class="form-label" for="course_description">الوصف:</label>
+                            <textarea class="form-control" id="course_description" name="course_description" rows="4" required></textarea>
+                        </div>
+
+                        <div>
+                            <label class="form-label" for="course_image">صورة الدورة:</label>
+                            <input class="form-control" type="file" id="course_image" name="course_image" accept="image/*" required>
+                        </div>
+
+                        <fieldset>
+                            <legend class="form-label">الفيديو <span class="optional">(اختياري)</span>:</legend>
+                            {% include 'partials/video_field.html' %}
+                        </fieldset>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-brand btn-lg"><i class="fas fa-plus"></i> إضافة الدورة</button>
+                            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline btn-lg">الرجوع إلى لوحة التحكم</a>
+                        </div>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    {% include 'partials/scripts.html' %}
+    <script src="{{ url_for('static', filename='common/video_field.js') }}"></script>
+    <script src="{{ url_for('static', filename='add_course/add_course.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | تبادل مهارات</title>
+    <link href="{{ url_for('static', filename='img/logo-mark.ico') }}" rel="icon">
+    {% include 'partials/head.html' %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin_dashboard/admin_dashboard.css') }}">
+</head>
+<body class="admin-body">
+    {% set status_labels = {'pending': 'قيد المراجعة', 'approved': 'مقبول', 'rejected': 'مرفوض'} %}
+
+    <div class="admin-shell">
+        {% include 'partials/admin_sidebar.html' %}
+
+        <div class="admin-content">
+            {% with page_title='لوحة التحكم' %}{% include 'partials/admin_topbar.html' %}{% endwith %}
+
+            <main class="admin-main" id="top">
+                <section class="welcome-banner">
+                    <div>
+                        <span class="welcome-kicker">لوحة الإدارة · تبادل مهارات</span>
+                        <h2>مرحباً بك، {{ name }} (أنت مشرف)</h2>
+                        <p>لديك {{ status_counts['pending'] }} طلبات إضافة بانتظار المراجعة.</p>
+                    </div>
+                    <div class="welcome-actions">
+                        <a href="#submissions" class="btn btn-light-solid"><i class="fas fa-inbox"></i> طلبات الإضافة</a>
+                        <a href="{{ url_for('add_course') }}" class="btn btn-on-dark"><i class="fas fa-plus"></i> إضافة دورة جديدة</a>
+                    </div>
+                </section>
+
+                <section class="kpi-grid" aria-label="ملخص">
+                    <div class="kpi surface-card">
+                        <span class="kpi-icon kpi-icon--amber"><i class="far fa-clock"></i></span>
+                        <div><b>{{ status_counts['pending'] }}</b><small>طلبات قيد المراجعة</small></div>
+                    </div>
+                    <div class="kpi surface-card">
+                        <span class="kpi-icon kpi-icon--violet"><i class="fas fa-layer-group"></i></span>
+                        <div><b>{{ courses|length }}</b><small>محتوى منشور</small></div>
+                    </div>
+                    <div class="kpi surface-card">
+                        <span class="kpi-icon kpi-icon--blue"><i class="fas fa-users"></i></span>
+                        <div><b>{{ users|length }}</b><small>المستخدمين</small></div>
+                    </div>
+                    <div class="kpi surface-card">
+                        <span class="kpi-icon kpi-icon--green"><i class="fas fa-check"></i></span>
+                        <div><b>{{ status_counts['approved'] }}</b><small>طلبات مقبولة</small></div>
+                    </div>
+                </section>
+
+                {% include 'partials/flash.html' %}
+
+                <!-- Submission requests -->
+                <section class="admin-section surface-card" id="submissions">
+                    <div class="admin-section-head">
+                        <h2>طلبات الإضافة <span class="section-subtitle">Submission Requests</span></h2>
+                        <div class="filter-tabs" role="group" aria-label="تصفية الطلبات حسب الحالة"
+                             data-default-filter="{{ 'pending' if status_counts['pending'] else 'all' }}">
+                            <button type="button" class="filter-tab" data-filter="all">الكل <span class="count">{{ submissions|length }}</span></button>
+                            <button type="button" class="filter-tab" data-filter="pending">قيد المراجعة <span class="count">{{ status_counts['pending'] }}</span></button>
+                            <button type="button" class="filter-tab" data-filter="approved">مقبولة <span class="count">{{ status_counts['approved'] }}</span></button>
+                            <button type="button" class="filter-tab" data-filter="rejected">مرفوضة <span class="count">{{ status_counts['rejected'] }}</span></button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table admin-table">
+                            <thead>
+                                <tr>
+                                    <th>الطلب</th>
+                                    <th>النوع</th>
+                                    <th>صاحب الطلب</th>
+                                    <th>تاريخ الإرسال</th>
+                                    <th>الحالة</th>
+                                    <th>إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="submissionRows">
+                                {% for item in submissions %}
+                                    <tr data-status="{{ item['status'] }}">
+                                        <td>
+                                            <div class="request-cell">
+                                                <img class="course-thumb" src="{{ item['image_path'] | image_url }}" alt="" width="48" height="48">
+                                                <span class="cell-strong">{{ item['title'] }}</span>
+                                            </div>
+                                        </td>
+                                        <td><span class="type-badge type-badge--{{ item['submission_type'] }}">{{ submission_types[item['submission_type']] }}</span></td>
+                                        <td>
+                                            <div class="submitter">
+                                                <span class="cell-strong">{{ item['submitter_name'] }}</span>
+                                                <span class="submitter-email" dir="ltr">{{ item['submitter_email'] }}</span>
+                                                {% if item['user_id'] is none %}<span class="deleted-tag">حساب محذوف</span>{% endif %}
+                                            </div>
+                                        </td>
+                                        <td><span dir="ltr" class="nowrap">{{ item['created_at'][:16] }}</span></td>
+                                        <td><span class="status-pill status-pill--{{ item['status'] }}">{{ status_labels[item['status']] }}</span></td>
+                                        <td>
+                                            <div class="row-actions">
+                                                <button type="button" class="icon-btn" data-details="submission-{{ item['id'] }}" aria-label="تفاصيل الطلب" title="التفاصيل">
+                                                    <i class="far fa-eye"></i>
+                                                </button>
+                                                {% if item['status'] == 'pending' %}
+                                                    <form method="POST" action="{{ url_for('approve_submission', submission_id=item['id']) }}"
+                                                          data-confirm="approve" data-confirm-title="قبول الطلب"
+                                                          data-confirm-message="سيتم نشر «{{ item['title'] }}» في المهارات والكورسات. هل تريد المتابعة؟">
+                                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                                        <button type="submit" class="btn btn-approve btn-sm"><i class="fas fa-check"></i> قبول</button>
+                                                    </form>
+                                                    <form method="POST" action="{{ url_for('reject_submission', submission_id=item['id']) }}"
+                                                          data-confirm="reject" data-confirm-title="رفض الطلب"
+                                                          data-confirm-message="سيتم رفض «{{ item['title'] }}» ولن يُنشر. يمكنك كتابة سبب يراه صاحب الطلب.">
+                                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                                        <input type="hidden" name="rejection_reason" value="">
+                                                        <button type="submit" class="btn btn-danger-soft btn-sm"><i class="fas fa-times"></i> رفض</button>
+                                                    </form>
+                                                {% endif %}
+                                            </div>
+
+                                            <template id="submission-{{ item['id'] }}">
+                                                <div class="detail-view">
+                                                    <img class="detail-image" src="{{ item['image_path'] | image_url }}" alt="{{ item['title'] }}">
+                                                    {% if not item['image_path'] %}<p class="detail-note">حُذفت صورة هذا الطلب بعد رفضه.</p>{% endif %}
+                                                    <div class="detail-badges">
+                                                        <span class="type-badge type-badge--{{ item['submission_type'] }}">{{ submission_types[item['submission_type']] }}</span>
+                                                        <span class="status-pill status-pill--{{ item['status'] }}">{{ status_labels[item['status']] }}</span>
+                                                    </div>
+                                                    <h3>{{ item['title'] }}</h3>
+                                                    <p class="detail-description">{{ item['description'] }}</p>
+                                                    <dl class="detail-meta">
+                                                        <dt>صاحب الطلب</dt>
+                                                        <dd>{{ item['submitter_name'] }} — <span dir="ltr">{{ item['submitter_email'] }}</span>{% if item['user_id'] is none %} (حساب محذوف){% endif %}</dd>
+                                                        <dt>تاريخ الإرسال</dt>
+                                                        <dd dir="ltr">{{ item['created_at'] }}</dd>
+                                                        {% if item['reviewed_at'] %}
+                                                            <dt>تاريخ المراجعة</dt>
+                                                            <dd dir="ltr">{{ item['reviewed_at'] }}</dd>
+                                                        {% endif %}
+                                                        <dt>رابط الفيديو</dt>
+                                                        <dd>{% if item['video_path'] %}<a href="{{ item['video_path'] | image_url }}" target="_blank" rel="noopener">فيديو مرفوع من الجهاز <i class="fas fa-external-link-alt"></i></a>{% elif item['video_link'] %}<a href="{{ item['video_link'] }}" target="_blank" rel="noopener noreferrer" dir="ltr">{{ item['video_link'] }}</a>{% else %}لا يوجد{% endif %}</dd>
+                                                        {% if item['status'] == 'rejected' %}
+                                                            <dt>سبب الرفض</dt>
+                                                            <dd>{{ item['rejection_reason'] or 'لم يُذكر سبب.' }}</dd>
+                                                        {% endif %}
+                                                    </dl>
+                                                </div>
+                                            </template>
+                                        </td>
+                                    </tr>
+                                {% else %}
+                                    <tr><td colspan="6" class="cell-empty">لا توجد طلبات إضافة حتى الآن.</td></tr>
+                                {% endfor %}
+                                {% if submissions %}
+                                    <tr class="filter-empty-row" id="submissionFilterEmpty" hidden><td colspan="6" class="cell-empty">لا توجد طلبات بهذه الحالة.</td></tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="admin-section surface-card" id="users">
+                    <div class="admin-section-head">
+                        <h2>إدارة المستخدمين:</h2>
+                        <span class="section-count">عرض {{ users|length }} مستخدم</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table admin-table">
+                            <thead>
+                                <tr>
+                                    <th>الاسم</th>
+                                    <th>البريد الإلكتروني</th>
+                                    <th>رقم الهاتف</th>
+                                    <th>إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for user in users %}
+                                    <tr>
+                                        <td>
+                                            <a class="request-cell user-link" href="{{ url_for('member', user_id=user[0]) }}" title="عرض الملف">
+                                                <span class="avatar" aria-hidden="true">{% if user[4] %}<img src="{{ user[4] | image_url }}" alt="">{% else %}{{ user[1][:1] }}{% endif %}</span>
+                                                <span class="cell-strong">{{ user[1] }}</span>
+                                            </a>
+                                        </td>
+                                        <td><span dir="ltr">{{ user[2] }}</span></td>
+                                        <td><span dir="ltr">{{ user[3] }}</span></td>
+                                        <td>
+                                            <form method="POST" action="{{ url_for('delete_user', user_id=user[0]) }}"
+                                                  data-confirm="delete" data-confirm-title="حذف المستخدم"
+                                                  data-confirm-message="سيتم حذف حساب «{{ user[1] }}» نهائيًا مع صورة ملفه والفيديو بتاعه. ستبقى طلباته السابقة محفوظة. هل تريد المتابعة؟">
+                                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                                <button type="submit" class="icon-btn danger" aria-label="حذف {{ user[1] }}" title="حذف"><i class="far fa-trash-alt"></i></button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                {% else %}
+                                    <tr><td colspan="4" class="cell-empty">لا يوجد</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="admin-section surface-card" id="courses">
+                    <div class="admin-section-head">
+                        <h2>إدارة الكورسات والمهارات:</h2>
+                        <a href="{{ url_for('add_course') }}" class="btn btn-brand btn-sm"><i class="fas fa-plus"></i> إضافة دورة جديدة</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table admin-table">
+                            <thead>
+                                <tr>
+                                    <th>اسم الدورة</th>
+                                    <th>النوع</th>
+                                    <th>الوصف</th>
+                                    <th>الفيديو</th>
+                                    <th>إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for course in courses %}
+                                    <tr>
+                                        <td>
+                                            <div class="request-cell">
+                                                <img class="course-thumb" src="{{ course[3] | image_url }}" alt="صورة الدورة" width="48" height="48">
+                                                <div>
+                                                    <span class="cell-strong">{{ course[1] }}</span>
+                                                    {% if course[6] %}<span class="submitted-by">مقدَّم من {{ course[6] }}</span>{% endif %}
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><span class="type-badge type-badge--{{ course[5] }}">{{ submission_types[course[5]] }}</span></td>
+                                        <td class="cell-description">{{ course[2] }}</td>
+                                        <td>
+                                            {% if course[7] %}
+                                                <a href="{{ course[7] | image_url }}" target="_blank" rel="noopener" class="btn btn-soft btn-sm"><i class="fas fa-play"></i> فيديو مرفوع</a>
+                                            {% elif course[4] %}
+                                                <a href="{{ course[4] }}" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm"><i class="fas fa-play"></i> مشاهدة الفيديو</a>
+                                            {% else %}
+                                                <span class="text-muted">لا يوجد</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <form method="POST" action="{{ url_for('delete_course', course_id=course[0]) }}"
+                                                  data-confirm="delete" data-confirm-title="حذف الدورة"
+                                                  data-confirm-message="سيتم حذف «{{ course[1] }}» من المهارات والكورسات{% if course[6] %} ومن طلبات الإضافة{% endif %}. هل تريد المتابعة؟">
+                                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                                <button type="submit" class="icon-btn danger" aria-label="حذف {{ course[1] }}" title="حذف"><i class="far fa-trash-alt"></i></button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                {% else %}
+                                    <tr><td colspan="5" class="cell-empty">لا يوجد</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Confirmation dialog (approve / reject / delete) -->
+    <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="confirmTitle"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="confirmMessage" class="mb-0"></p>
+                    <div id="reasonGroup" class="mt-3" hidden>
+                        <label class="form-label" for="confirmReason">سبب الرفض <span class="optional">(اختياري)</span></label>
+                        <textarea class="form-control" id="confirmReason" rows="3" maxlength="500"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn" id="confirmButton"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Submission details -->
+    <div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="detailsTitle">تفاصيل الطلب</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                </div>
+                <div class="modal-body" id="detailsBody"></div>
+            </div>
+        </div>
+    </div>
+
+    {% include 'partials/scripts.html' %}
+    <script src="{{ url_for('static', filename='admin_dashboard/admin_dashboard.js') }}"></script>
+</body>
+</html>

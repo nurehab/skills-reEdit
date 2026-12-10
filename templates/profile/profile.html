@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <title>ملفي الشخصي | تبادل مهارات</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="{{ url_for('static', filename='img/logo-mark.ico') }}" rel="icon">
+    {% include 'partials/head.html' %}
+    <link href="{{ url_for('static', filename='common/site.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='profile/profile.css') }}" rel="stylesheet">
+</head>
+<body>
+    {% include 'partials/navbar.html' %}
+
+    <main class="container">
+        <header class="page-head profile-head">
+            <div>
+                <ol class="crumbs"><li><a href="{{ url_for('members') }}">الأعضاء</a></li><li aria-current="page">ملفي الشخصي</li></ol>
+                <h1>ملفك هو <span class="text-brand">بطاقة تعارفك</span></h1>
+                <p>اكتب بتعرف تعمل إيه وعايز تتعلّم إيه، والأعضاء التانيين هيلاقوك ويتواصلوا معاك علشان تتبادلوا المهارات.</p>
+            </div>
+            <a href="{{ url_for('member', user_id=me['id']) }}" class="btn btn-outline"><i class="far fa-eye"></i> شوف ملفك زي الأعضاء</a>
+        </header>
+
+        <form method="POST" action="{{ url_for('profile') }}" enctype="multipart/form-data" class="profile-form" id="profileForm">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            {% include 'partials/flash.html' %}
+
+            <fieldset class="form-block">
+                <legend><span class="block-num">1</span> بياناتك</legend>
+                <div class="avatar-row">
+                    <span class="avatar profile-avatar-edit" id="avatarPreview">
+                        {% if me['avatar_path'] %}<img src="{{ me['avatar_path'] | image_url }}" alt="">{% else %}<span>{{ me['name'] | initials }}</span>{% endif %}
+                    </span>
+                    <div class="avatar-actions">
+                        <label class="btn btn-outline btn-sm" for="avatar"><i class="fas fa-camera"></i> {{ 'غيّر الصورة' if me['avatar_path'] else 'ارفع صورة' }}</label>
+                        <input class="visually-hidden" type="file" id="avatar" name="avatar" accept=".png,.jpg,.jpeg,.gif,.webp,image/png,image/jpeg,image/gif,image/webp">
+                        {% if me['avatar_path'] %}
+                            <label class="remove-check"><input type="checkbox" name="remove_avatar" value="1"> شيل الصورة</label>
+                        {% endif %}
+                        <small class="form-hint">PNG, JPG, GIF, WEBP — حتى 5 ميجابايت</small>
+                        <div class="form-error" id="avatarError" role="alert" hidden></div>
+                    </div>
+                </div>
+                <div class="field-grid">
+                    <div>
+                        <label class="form-label" for="name">الاسم</label>
+                        <input class="form-control" id="name" name="name" maxlength="80" required value="{{ form.name }}">
+                    </div>
+                    <div>
+                        <label class="form-label" for="city">المدينة <span class="optional">(اختياري)</span></label>
+                        <input class="form-control" id="city" name="city" maxlength="60" value="{{ form.city }}" placeholder="مثال: الإسكندرية">
+                    </div>
+                    <div>
+                        <label class="form-label" for="phone">رقم التليفون</label>
+                        <input class="form-control ltr-input" type="tel" id="phone" name="phone" required pattern="\+?[0-9][0-9 ]{6,19}" value="{{ form.phone }}" placeholder="01012345678">
+                    </div>
+                    <div>
+                        <span class="form-label d-block">البريد الإلكتروني</span>
+                        <div class="readonly-box ltr">{{ me['email'] }}</div>
+                    </div>
+                </div>
+                <label class="switch-row">
+                    <input type="checkbox" name="show_phone" value="1" {{ 'checked' if form.show_phone }}>
+                    <span class="switch" aria-hidden="true"></span>
+                    <span><b>أظهر رقمي للأعضاء</b><small>علشان يقدروا يكلموك أو يبعتولك واتساب. لو قفلته هيظهر إيميلك بس.</small></span>
+                </label>
+            </fieldset>
+
+            <fieldset class="form-block">
+                <legend><span class="block-num">2</span> المهارات</legend>
+                <div>
+                    <label class="form-label" for="bio">نبذة عنك <span class="optional">(اختياري)</span></label>
+                    <textarea class="form-control" id="bio" name="bio" rows="3" maxlength="600" placeholder="مثال: طالب هندسة، بحب التصميم وبتعلّم برمجة الويب.">{{ form.bio }}</textarea>
+                </div>
+                <div class="field-grid">
+                    <div>
+                        <label class="form-label" for="skills_offered"><i class="fas fa-hand-holding-heart text-teal"></i> مهارات أقدر أعلّمها <span class="optional">(كل مهارة في سطر)</span></label>
+                        <textarea class="form-control" id="skills_offered" name="skills_offered" rows="5" maxlength="400" placeholder="فوتوشوب&#10;إنجليزي محادثة&#10;Excel">{{ form.skills_offered }}</textarea>
+                    </div>
+                    <div>
+                        <label class="form-label" for="skills_wanted"><i class="fas fa-seedling text-teal"></i> مهارات عايز أتعلّمها <span class="optional">(كل مهارة في سطر)</span></label>
+                        <textarea class="form-control" id="skills_wanted" name="skills_wanted" rows="5" maxlength="400" placeholder="برمجة بايثون&#10;مونتاج فيديو">{{ form.skills_wanted }}</textarea>
+                    </div>
+                </div>
+                <p class="form-hint mt-0"><i class="fas fa-magic"></i> المنصة بتقارن مهاراتك بمهارات الأعضاء، وبتعرّفك مين يقدر يعلّمك ومين محتاج اللي انت بتعرفه.</p>
+            </fieldset>
+
+            <fieldset class="form-block">
+                <legend><span class="block-num">3</span> فيديو عنك أو عن مهارتك <span class="optional">(اختياري)</span></legend>
+                {% with current_url=me['video_url'], current_path=me['video_path'] %}{% include 'partials/video_field.html' %}{% endwith %}
+            </fieldset>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-brand btn-lg"><i class="fas fa-save"></i> احفظ ملفي</button>
+                <a href="{{ url_for('member', user_id=me['id']) }}" class="btn btn-outline btn-lg">إلغاء</a>
+            </div>
+        </form>
+    </main>
+
+    {% include 'partials/footer.html' %}
+    {% include 'partials/scripts.html' %}
+    <script src="{{ url_for('static', filename='common/video_field.js') }}"></script>
+    <script src="{{ url_for('static', filename='profile/profile.js') }}"></script>
+</body>
+</html>

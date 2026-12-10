@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <title>طلباتي | تبادل مهارات</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="{{ url_for('static', filename='img/logo-mark.ico') }}" rel="icon">
+    {% include 'partials/head.html' %}
+    <link href="{{ url_for('static', filename='common/site.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='my_submissions/my_submissions.css') }}" rel="stylesheet">
+</head>
+
+<body>
+    {% include 'partials/navbar.html' %}
+
+    {% set status_labels = {'pending': 'قيد المراجعة', 'approved': 'مقبول', 'rejected': 'مرفوض', 'deleted': 'تم الحذف'} %}
+
+    <main class="container">
+        <header class="page-head">
+            <nav aria-label="breadcrumb">
+                <ol class="crumbs">
+                    <li><a href="{{ url_for('index') }}">الصفحه الرئيسيه</a></li>
+                    <li aria-current="page">طلباتي</li>
+                </ol>
+            </nav>
+            <h1>طلباتي</h1>
+            <p>تابع حالة المهارات والكورسات التي أرسلتها للمراجعة.</p>
+        </header>
+
+        <div class="page-flash">{% include 'partials/flash.html' %}</div>
+
+        <section class="section-tight">
+            <div class="list-toolbar">
+                <div class="filter-tabs" role="group" aria-label="تصفية حسب الحالة">
+                    <button type="button" class="filter-tab active" data-filter="all">الكل <span class="count">{{ submissions|length }}</span></button>
+                    {% for status, label in status_labels.items() %}
+                        <button type="button" class="filter-tab" data-filter="{{ status }}">{{ label }} <span class="count">{{ submissions|selectattr('status', 'equalto', status)|list|length }}</span></button>
+                    {% endfor %}
+                </div>
+                <a href="{{ url_for('submit') }}" class="btn btn-brand"><i class="fas fa-plus"></i> طلب جديد</a>
+            </div>
+
+            {% if submissions %}
+                <div class="request-list surface-card" id="submissionList">
+                    {% for item in submissions %}
+                        <article class="request-row" data-status="{{ item['status'] }}">
+                            <div class="request-thumb">
+                                {% if item['image_path'] %}
+                                    <img src="{{ item['image_path'] | image_url }}" alt="" loading="lazy">
+                                {% else %}
+                                    <i class="far fa-image" aria-hidden="true"></i>
+                                {% endif %}
+                            </div>
+
+                            <div class="request-main">
+                                <span class="type-badge type-badge--{{ item['submission_type'] }}">{{ submission_types[item['submission_type']] }}</span>
+                                <h2>{{ item['title'] }}</h2>
+                                <p class="request-description">{{ item['description'] }}</p>
+                                {% if item['status'] == 'rejected' %}
+                                    <div class="rejection-note">
+                                        <strong>سبب الرفض:</strong>
+                                        {{ item['rejection_reason'] or 'لم يذكر المشرف سببًا.' }}
+                                    </div>
+                                {% elif item['status'] == 'deleted' %}
+                                    <div class="rejection-note deleted-note">
+                                        <i class="far fa-trash-alt" aria-hidden="true"></i>
+                                        حذفها المشرف من المهارات والكورسات بتاريخ <span dir="ltr">{{ item['deleted_at'][:16] }}</span>
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="request-meta">
+                                <span class="request-date" dir="ltr">{{ item['created_at'][:16] }}</span>
+                                <span class="status-pill status-pill--{{ item['status'] }}">{{ status_labels[item['status']] }}</span>
+                                {% if item['reviewed_at'] %}
+                                    <span class="request-reviewed">رُوجع: <span dir="ltr">{{ item['reviewed_at'][:16] }}</span></span>
+                                {% endif %}
+                            </div>
+
+                            {% if item['status'] == 'approved' %}
+                                <div class="request-actions">
+                                    <a href="{{ url_for('project') }}" class="btn btn-soft btn-sm">عرض في المهارات والكورسات</a>
+                                </div>
+                            {% endif %}
+                        </article>
+                    {% endfor %}
+                    <p class="filter-empty" id="filterEmpty" hidden>لا توجد طلبات بهذه الحالة.</p>
+                </div>
+            {% else %}
+                <div class="empty-state surface-card">
+                    <span class="empty-icon"><i class="fas fa-inbox"></i></span>
+                    <h2>لم ترسل أي طلبات بعد</h2>
+                    <p>شارك مهارة أو كورس، وسيظهر هنا بعد الإرسال مع حالته.</p>
+                    <a href="{{ url_for('submit') }}" class="btn btn-brand"><i class="fas fa-plus"></i> أضف مهارة أو كورس</a>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+
+    {% include 'partials/footer.html' %}
+
+    {% include 'partials/scripts.html' %}
+    <script src="{{ url_for('static', filename='my_submissions/my_submissions.js') }}"></script>
+</body>
+
+</html>

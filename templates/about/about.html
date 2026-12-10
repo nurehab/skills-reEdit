@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <title>ماذا نقدم | تبادل مهارات</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="{{ url_for('static', filename='img/logo-mark.ico') }}" rel="icon">
+    {% include 'partials/head.html' %}
+    <link href="{{ url_for('static', filename='common/site.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='about/about.css') }}" rel="stylesheet">
+</head>
+
+<body>
+    {% include 'partials/navbar.html' %}
+
+    <main class="container">
+        <header class="page-head">
+            <nav aria-label="breadcrumb">
+                <ol class="crumbs">
+                    <li><a href="{{ url_for('index') }}">الصفحه الرئيسيه</a></li>
+                    <li aria-current="page">ماذا نقدم</li>
+                </ol>
+            </nav>
+            <h1>اشهر المواد لتأسيس</h1>
+        </header>
+
+        <div class="page-flash">{% include 'partials/flash.html' %}</div>
+
+        <section class="section-tight">
+            <div class="skills-panel surface-card">
+                <div class="row gx-4 gy-5 align-items-center">
+                    <div class="col-lg-6">
+                        <span class="eyebrow">ما هي المهارات المسيطره في العالم</span>
+                        {% set subjects = [
+                            ('عربي', 95, 'bg-primary'),
+                            ('رياضيات', 90, 'bg-secondary'),
+                            ('انجليزي', 60, 'bg-success'),
+                            ('علوم', 55, 'bg-danger'),
+                            ('درسات اجتماعية', 50, 'bg-warning'),
+                            ('فرنساوي', 45, 'bg-dark'),
+                            ('حاسب الي', 35, 'bg-info'),
+                        ] %}
+                        <div class="skills-list">
+                            {% for subject, percent, color in subjects %}
+                            <div class="skill">
+                                <div class="skill-head">
+                                    <span class="skill-name">{{ subject }}</span>
+                                    <span class="skill-value">{{ percent }}%</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar {{ color }}" role="progressbar" aria-label="{{ subject }}" aria-valuenow="{{ percent }}" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="col-lg-6 text-center">
+                        <div class="about-visual">
+                            <img class="img-fluid about-image" src="{{ url_for('static', filename='img/about.png') }}" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    {% include 'partials/footer.html' %}
+
+    {% include 'partials/scripts.html' %}
+    <script src="{{ url_for('static', filename='about/about.js') }}"></script>
+</body>
+
+</html>

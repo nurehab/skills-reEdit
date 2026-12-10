@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تبادل مهارات — توثيق المشروع | Skill Exchange Project Documentation</title>
+<style>
+/* Source for docs/Skill-Exchange-Project-Documentation.pdf (printed with headless Chromium).
+   {{TOC:id}} placeholders are replaced with real page numbers by the build step. */
+@page {
+    size: A4;
+    margin: 20mm 18mm 22mm 18mm;
+    @bottom-center {
+        content: "صفحة " counter(page) " من " counter(pages);
+        font-family: "Noto Sans Arabic", sans-serif;
+        font-size: 9pt;
+        color: #64748b;
+    }
+    @top-left {
+        content: "تبادل مهارات — Skill Exchange";
+        font-family: "Noto Sans Arabic", sans-serif;
+        font-size: 8.5pt;
+        color: #94a3b8;
+    }
+}
+@page :first {
+    margin: 0;
+    @bottom-center { content: none; }
+    @top-left { content: none; }
+}
+:root {
+    --brand: #5a54d6;
+    --brand-2: #764ba2;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --soft: #f5f6fb;
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+    margin: 0;
+    font-family: "Noto Sans Arabic", "Noto Naskh Arabic", "DejaVu Sans", sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.85;
+    color: #1e293b;
+}
+h1, h2, h3, h4 { font-family: "Noto Kufi Arabic", "Noto Sans Arabic", sans-serif; color: var(--ink); line-height: 1.5; }
+h2 {
+    break-before: page;
+    font-size: 19pt;
+    margin: 0 0 14pt;
+    padding-bottom: 8pt;
+    border-bottom: 3px solid var(--brand);
+}
+h2 .num { color: var(--brand); margin-left: 6pt; }
+h2 .en { display: block; font-family: "DejaVu Sans", sans-serif; font-size: 10pt; font-weight: 400; color: var(--muted); direction: ltr; text-align: right; }
+h3 { font-size: 13.5pt; margin: 18pt 0 6pt; color: #312e81; break-after: avoid; }
+h4 { font-size: 11.5pt; margin: 12pt 0 4pt; break-after: avoid; }
+p { margin: 0 0 8pt; text-align: justify; }
+ul, ol { margin: 0 0 8pt; padding-right: 18pt; padding-left: 0; }
+li { margin-bottom: 3pt; }
+code, .code, pre { font-family: "DejaVu Sans Mono", monospace; direction: ltr; unicode-bidi: embed; }
+code { font-size: 8.8pt; background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 0 3pt; }
+pre {
+    font-size: 8.3pt; line-height: 1.55; text-align: left;
+    background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 10pt 12pt;
+    white-space: pre-wrap; word-break: break-word; break-inside: avoid; margin: 6pt 0 10pt;
+}
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt; font-size: 9.3pt; break-inside: auto; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th { background: #eef0ff; color: #312e81; font-weight: 700; text-align: right; padding: 5pt 7pt; border: 1px solid #d8dcf5; }
+td { padding: 5pt 7pt; border: 1px solid var(--line); vertical-align: top; }
+td code, th code { white-space: nowrap; }
+.ltr { direction: ltr; unicode-bidi: embed; text-align: left; }
+.note { background: #f0f9ff; border-right: 4px solid #0284c7; padding: 8pt 10pt; border-radius: 6px; margin: 8pt 0 12pt; break-inside: avoid; }
+.warn { background: #fffbeb; border-right: 4px solid #d97706; padding: 8pt 10pt; border-radius: 6px; margin: 8pt 0 12pt; break-inside: avoid; }
+.pill { display: inline-block; padding: 0 7pt; border-radius: 99px; font-size: 8.5pt; font-weight: 700; }
+.pending { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+.approved { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+.rejected { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+.ok { color: #15803d; font-weight: 700; }
+
+/* Cover */
+.cover {
+    height: 297mm; width: 210mm; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; text-align: center; padding: 30mm;
+}
+.cover img { width: 62mm; border-radius: 10mm; box-shadow: 0 12mm 24mm -10mm rgba(0,0,0,.55); }
+.cover h1 { color: #fff; font-size: 34pt; margin: 14mm 0 2mm; }
+.cover .en { font-family: "DejaVu Sans", sans-serif; font-size: 15pt; opacity: .9; }
+.cover .sub { font-size: 14pt; margin-top: 8mm; opacity: .95; }
+.cover .meta { margin-top: 22mm; font-size: 10.5pt; opacity: .85; line-height: 2; }
+
+/* Table of contents */
+.toc { break-before: page; }
+.toc h2 { break-before: avoid; }
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc li { display: flex; align-items: baseline; gap: 6pt; padding: 5pt 0; border-bottom: 1px dotted #cbd5e1; font-size: 11pt; }
+.toc .t-num { color: var(--brand); font-weight: 700; min-width: 18pt; }
+.toc .t-title { flex: 1; }
+.toc .t-en { font-family: "DejaVu Sans", sans-serif; color: var(--muted); font-size: 8.5pt; direction: ltr; }
+.toc .t-page { font-weight: 700; min-width: 20pt; text-align: left; font-family: "DejaVu Sans", sans-serif; }
+
+/* Diagrams (HTML boxes so Arabic text is shaped correctly) */
+.flow { display: flex; flex-direction: column; align-items: center; gap: 0; margin: 10pt 0 14pt; break-inside: avoid; }
+.flow .box { width: 78%; padding: 7pt 10pt; border-radius: 8px; border: 1.5px solid #c7cbf3; background: #f5f6ff; text-align: center; font-size: 9.6pt; }
+.flow .box b { color: #312e81; }
+.flow .arrow { font-family: "DejaVu Sans", sans-serif; color: #94a3b8; font-size: 13pt; line-height: 1.2; }
+.flow .split { display: flex; gap: 10pt; width: 92%; }
+.flow .split .box { width: 50%; }
+.box.green { background: #f0fdf4; border-color: #86efac; }
+.box.red { background: #fef2f2; border-color: #fca5a5; }
+.box.amber { background: #fffbeb; border-color: #fcd34d; }
+.box.dark { background: #0f172a; color: #e2e8f0; border-color: #0f172a; }
+.box.dark b { color: #c7d2fe; }
+
+.er { display: flex; gap: 10pt; align-items: stretch; margin: 10pt 0 6pt; break-inside: avoid; direction: ltr; }
+.er .entity { flex: 1; border: 1.5px solid #c7cbf3; border-radius: 8px; overflow: hidden; font-family: "DejaVu Sans Mono", monospace; font-size: 8pt; }
+.er .entity .head { background: #4f46e5; color: #fff; padding: 4pt 7pt; font-weight: 700; font-family: "DejaVu Sans", sans-serif; }
+.er .entity div.row { padding: 2pt 7pt; border-top: 1px solid #eef0ff; }
+.er .pk { color: #b45309; font-weight: 700; }
+.er .fk { color: #0369a1; font-weight: 700; }
+.er-links { font-size: 9.3pt; margin: 4pt 0 12pt; }
+
+.tree { font-size: 8pt; line-height: 1.45; }
+.cols-2 { columns: 2; column-gap: 14pt; }
+.avoid { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ============================== Cover ============================== -->
+<section class="cover">
+    <img src="../static/img/logo.png" alt="شعار تبادل مهارات">
+    <h1>تبادل مهارات</h1>
+    <div class="en">Skill Exchange Platform</div>
+    <div class="sub">التوثيق الفني الكامل للمشروع</div>
+    <div class="meta">
+        Flask · SQLite3 · HTML5 · CSS3 · Bootstrap · Vanilla JavaScript<br>
+        الإصدار 1.0 — نوفمبر 2026
+    </div>
+</section>
+
+<!-- ============================== TOC ============================== -->
+<section class="toc">
+    <h2>فهرس المحتويات <span class="en">Table of Contents</span></h2>
+    <ol>
+        <li><span class="t-num">1</span><span class="t-title">نظرة عامة على المشروع</span><span class="t-en">Project Overview</span><span class="t-page">{{TOC:overview}}</span></li>
+        <li><span class="t-num">2</span><span class="t-title">التقنيات المستخدمة</span><span class="t-en">Technology Stack</span><span class="t-page">{{TOC:stack}}</span></li>
+        <li><span class="t-num">3</span><span class="t-title">معمارية المشروع وهيكل الملفات</span><span class="t-en">Project Architecture</span><span class="t-page">{{TOC:architecture}}</span></li>
+        <li><span class="t-num">4</span><span class="t-title">توثيق قاعدة البيانات</span><span class="t-en">Database Documentation</span><span class="t-page">{{TOC:database}}</span></li>
+        <li><span class="t-num">5</span><span class="t-title">وظائف المستخدم</span><span class="t-en">User Functionality</span><span class="t-page">{{TOC:user}}</span></li>
+        <li><span class="t-num">6</span><span class="t-title">وظائف المشرف</span><span class="t-en">Admin Functionality</span><span class="t-page">{{TOC:admin}}</span></li>
+        <li><span class="t-num">7</span><span class="t-title">المصادقة والصلاحيات والأمان</span><span class="t-en">Authentication &amp; Authorization</span><span class="t-page">{{TOC:auth}}</span></li>
+        <li><span class="t-num">8</span><span class="t-title">مسارات التطبيق</span><span class="t-en">Application Routes</span><span class="t-page">{{TOC:routes}}</span></li>
+        <li><span class="t-num">9</span><span class="t-title">سير عمل طلبات الإضافة</span><span class="t-en">Submission Workflow</span><span class="t-page">{{TOC:workflow}}</span></li>
+        <li><span class="t-num">10</span><span class="t-title">هيكل الواجهة الأمامية</span><span class="t-en">Frontend Structure</span><span class="t-page">{{TOC:frontend}}</span></li>
+        <li><span class="t-num">11</span><span class="t-title">التثبيت والتشغيل</span><span class="t-en">Installation &amp; Running</span><span class="t-page">{{TOC:install}}</span></li>
+        <li><span class="t-num">12</span><span class="t-title">الاختبارات ونتائجها</span><span class="t-en">Testing</span><span class="t-page">{{TOC:testing}}</span></li>
+        <li><span class="t-num">13</span><span class="t-title">تحسينات مستقبلية</span><span class="t-en">Future Improvements</span><span class="t-page">{{TOC:future}}</span></li>
+    </ol>
+</section>
+
+<!-- ============================== 1 ============================== -->
+<h2 data-toc="overview"><span class="num">1.</span>نظرة عامة على المشروع <span class="en">1 · Project Overview</span></h2>
+
+<h3>اسم المشروع</h3>
+<p><b>تبادل مهارات</b> (بالإنجليزية: <span class="ltr">Skill Exchange</span>) — منصة ويب عربية لعرض المهارات والكورسات التعليمية ومشاركتها بين أفراد المجتمع، مع نظام مراجعة يتحكم فيه المشرف قبل نشر أي محتوى يقترحه المستخدمون.</p>
+
+<h3>الغرض من المشروع</h3>
+<p>تطوّر المشروع من موقع تعليمي بسيط يعرض كورسات يضيفها المشرف فقط، إلى منصة تبادل مهارات يستطيع فيها أي مستخدم مسجّل أن يقترح مهارة أو كورسًا، بينما يحتفظ المشرف وحده بصلاحية قبول المحتوى أو رفضه، فيبقى المحتوى المنشور موثوقًا ومنظمًا.</p>
+
+<h3>الأهداف الرئيسية</h3>
+<ul>
+    <li>تمكين المستخدمين من مشاركة خبراتهم في صورة <b>مهارات</b> أو <b>كورسات</b>.</li>
+    <li>ضمان جودة المحتوى عبر <b>مراجعة المشرف</b> قبل النشر.</li>
+    <li>منح المستخدم شفافية كاملة حول حالة طلباته (قيد المراجعة، مقبول، مرفوض مع السبب).</li>
+    <li>الحفاظ على بساطة البنية التقنية: ملف خلفية واحد <code>app.py</code> وقاعدة بيانات <code>SQLite</code> في ملف مستقل.</li>
+    <li>واجهة عربية حديثة من اليمين إلى اليسار (RTL) ومتجاوبة مع الهاتف والحاسوب.</li>
+</ul>
+
+<h3>المشكلات التي تحلها المنصة</h3>
+<ul>
+    <li>كان إضافة المحتوى حكرًا على المشرف، فلا توجد طريقة منظمة لاستقبال اقتراحات المجتمع.</li>
+    <li>غياب آلية تمنع نشر محتوى غير مراجع أو مكرر.</li>
+    <li>عدم وجود وسيلة يعرف بها صاحب الاقتراح مصير طلبه.</li>
+</ul>
+
+<h3>الميزات الرئيسية</h3>
+<table>
+    <thead><tr><th style="width:32%">الميزة</th><th>الوصف</th></tr></thead>
+    <tbody>
+        <tr><td>التسجيل وتسجيل الدخول</td><td>حسابات مستخدمين بكلمات مرور مشفّرة (Hash)، وحساب مشرف منفصل.</td></tr>
+        <tr><td>تصفح المهارات والكورسات</td><td>صفحة عامة للمستخدمين المسجلين تعرض المحتوى المنشور فقط، مع تصفية حسب النوع.</td></tr>
+        <tr><td>إرسال طلب إضافة</td><td>نموذج لاختيار «مهارة» أو «كورس» مع عنوان ووصف وصورة ورابط فيديو اختياري.</td></tr>
+        <tr><td>طلباتي</td><td>بطاقات حالة ملوّنة لكل طلب: <span class="pill pending">قيد المراجعة</span> <span class="pill approved">مقبول</span> <span class="pill rejected">مرفوض</span></td></tr>
+        <tr><td>طلبات الإضافة (للمشرف)</td><td>جدول بكل الطلبات مع التصفية حسب الحالة، وعرض التفاصيل، والقبول أو الرفض مع تأكيد.</td></tr>
+        <tr><td>إدارة المستخدمين والكورسات</td><td>عرض المستخدمين وحذفهم، وإضافة كورسات وحذفها من لوحة المشرف.</td></tr>
+        <tr><td>الأمان</td><td>حماية CSRF لكل النماذج، التحقق من الصلاحيات في الخادم، فحص الصور المرفوعة، معاملات ذرّية عند القبول.</td></tr>
+    </tbody>
+</table>
+
+<!-- ============================== 2 ============================== -->
+<h2 data-toc="stack"><span class="num">2.</span>التقنيات المستخدمة <span class="en">2 · Technology Stack</span></h2>
+<table>
+    <thead><tr><th style="width:22%">التقنية</th><th style="width:16%">الإصدار</th><th>الدور في المشروع</th></tr></thead>
+    <tbody>
+        <tr><td><b>Python</b></td><td class="ltr">3.14 (المختبر)</td><td>لغة الخادم. كل منطق الخلفية وقاعدة البيانات مكتوب في ملف واحد <code>app.py</code>.</td></tr>
+        <tr><td><b>Flask</b></td><td class="ltr">3.1.3</td><td>إطار الويب: تعريف المسارات (Routes)، إدارة الجلسات (Sessions) الموقّعة، عرض القوالب عبر Jinja2، رسائل <code>flash</code>، وخدمة الملفات الثابتة.</td></tr>
+        <tr><td><b>Werkzeug</b></td><td class="ltr">3.1.9</td><td>مكتبة يعتمد عليها Flask؛ تُستخدم لتشفير كلمات المرور <code>generate_password_hash</code> / <code>check_password_hash</code> ولتنظيف أسماء الملفات <code>secure_filename</code>.</td></tr>
+        <tr><td><b>SQLite3</b></td><td class="ltr">3.46 (sqlite3 module)</td><td>قاعدة بيانات علائقية في ملف <code>database.db</code>، يتم الوصول إليها عبر وحدة <code>sqlite3</code> المدمجة في بايثون دون أي ORM.</td></tr>
+        <tr><td><b>HTML5 + Jinja2</b></td><td class="ltr">—</td><td>قوالب الصفحات في <code>templates/</code>، مع أجزاء مشتركة (Partials) مثل شريط التنقل والتذييل ورسائل التنبيه.</td></tr>
+        <tr><td><b>CSS3</b></td><td class="ltr">—</td><td>نظام تصميم موحّد في <code>static/common/theme.css</code> (ألوان، مسافات، حواف، ظلال، أزرار، نماذج) وملف CSS خاص بكل صفحة.</td></tr>
+        <tr><td><b>Bootstrap</b></td><td class="ltr">5.0.0 (محلي)</td><td>نظام الشبكة المتجاوب، شريط التنقل القابل للطي، النوافذ المنبثقة (Modals) والتنبيهات القابلة للإغلاق. ملفاته محفوظة محليًا في <code>static/vendor/</code>.</td></tr>
+        <tr><td><b>Vanilla JavaScript</b></td><td class="ltr">ES2015+</td><td>سلوك الواجهة فقط: تصفية القوائم، معاينة الصورة قبل الرفع، نوافذ التأكيد، تمييز قسم لوحة المشرف الحالي. لا يُستخدم jQuery أو أي إطار أمامي.</td></tr>
+        <tr><td><b>Cairo / Font Awesome</b></td><td class="ltr">Google Fonts / CDN</td><td>خط Cairo للواجهة العربية، وأيقونات Font Awesome 5.</td></tr>
+    </tbody>
+</table>
+<div class="note">لا يستخدم المشروع React أو Vue أو jQuery أو SQLAlchemy أو Node.js. الاعتمادية الوحيدة المثبتة عبر <code>pip</code> هي Flask (ومعه Werkzeug وJinja2).</div>
+
+<!-- ============================== 3 ============================== -->
+<h2 data-toc="architecture"><span class="num">3.</span>معمارية المشروع وهيكل الملفات <span class="en">3 · Project Architecture</span></h2>
+
+<h3>تواصل الواجهة الأمامية مع Flask</h3>
+<p>التطبيق من نوع <b>Server-Side Rendering</b>: المتصفح يطلب صفحة، فيقرأ Flask البيانات من SQLite ويمررها إلى قالب Jinja2 الذي يُنتج HTML كاملًا. الإجراءات التي تغيّر البيانات (تسجيل، إرسال طلب، قبول، رفض، حذف) تتم عبر نماذج HTML بطريقة <code>POST</code> تحمل رمز <code>csrf_token</code>، ثم يعيد الخادم التوجيه (Redirect) إلى صفحة مناسبة مع رسالة <code>flash</code>. لا توجد واجهة JSON منفصلة؛ وJavaScript يحسّن التجربة فقط ولا يمنح أي صلاحية.</p>
+
+<div class="flow">
+    <div class="box"><b>المتصفح</b> — نموذج HTML أو رابط (GET / POST + csrf_token)</div>
+    <div class="arrow">▼</div>
+    <div class="box dark"><b>Flask · app.py</b> — التحقق من CSRF ← التحقق من الجلسة والصلاحية ← منطق المسار</div>
+    <div class="arrow">▼</div>
+    <div class="box"><b>sqlite3</b> — <span class="ltr">get_db()</span> مع <span class="ltr">PRAGMA foreign_keys = ON</span> ← استعلامات مُعاملة (Parameterized)</div>
+    <div class="arrow">▼</div>
+    <div class="box"><b>Jinja2</b> — قالب الصفحة + الأجزاء المشتركة ← HTML يُرسل للمتصفح</div>
+</div>
+
+<h3>تعامل Flask مع SQLite</h3>
+<ul>
+    <li>كل اتصال يُفتح عبر الدالة <code>get_db()</code> التي تفعّل <code>PRAGMA foreign_keys = ON</code> لضمان تطبيق العلاقات (مثل <code>ON DELETE SET NULL</code>).</li>
+    <li>جميع الاستعلامات تستخدم المعاملات (<code>?</code>) وليس دمج النصوص، لمنع حقن SQL.</li>
+    <li>الدالة <code>init_db()</code> تُنفَّذ عند تحميل التطبيق (مع <code>python app.py</code> أو <code>flask run</code>)، وتُنشئ الجداول أو تضيف الأعمدة الناقصة بعد فحص المخطط بـ <code>PRAGMA table_info</code>، فتشغيلها أكثر من مرة لا يغيّر شيئًا.</li>
+    <li>مسار قاعدة البيانات الافتراضي <code>database.db</code> بجوار <code>app.py</code>، ويمكن تغييره بمتغير البيئة <code>DATABASE_PATH</code> (يُستخدم في الاختبارات على نسخ مؤقتة).</li>
+</ul>
+
+<h3>الملفات الثابتة والصور</h3>
+<ul>
+    <li>Flask يخدم كل شيء داخل <code>static/</code> على المسار <code>/static/...</code>، وتُبنى الروابط دائمًا بـ <code>url_for('static', ...)</code>.</li>
+    <li>صور الكورسات والطلبات تُحفظ في <code>static/uploads/</code>، ويُخزَّن مسارها في قاعدة البيانات بالصيغة <code>static/uploads/&lt;filename&gt;</code>. المرشّح <code>image_url</code> يحوّل هذه القيمة إلى رابط صالح، ويعرض شعار المنصة بديلًا إذا لم توجد صورة.</li>
+    <li>صور طلبات المستخدمين تُحفظ باسم عشوائي <code>submission_&lt;uuid&gt;.&lt;ext&gt;</code> بوضع الكتابة الحصري <code>"xb"</code>، فلا يمكن أن تستبدل أي ملف موجود.</li>
+    <li>عند الموافقة على طلب، يستخدم الكورس المنشور نفس مسار الصورة دون نسخها. عند الرفض تُحذف الصورة من القرص ويُفرَّغ مسارها.</li>
+</ul>
+
+<h3>هيكل المجلدات النهائي</h3>
+<pre class="tree">skills/
+├── app.py                         # كل منطق الخلفية وقاعدة البيانات (Flask + sqlite3)
+├── database.db                    # قاعدة بيانات SQLite
+├── requirements.txt               # Flask
+├── backups/
+│   └── database-before-submissions-2026-11-21.db   # نسخة احتياطية قبل الترحيل
+├── docs/
+│   ├── Skill-Exchange-Project-Documentation.pdf
+│   └── documentation-source.html  # مصدر هذا المستند
+├── templates/
+│   ├── partials/   head.html  scripts.html  navbar.html  admin_navbar.html
+│   │               brand.html  flash.html  footer.html
+│   ├── index/index.html               ├── about/about.html
+│   ├── project/project.html           ├── login/login.html
+│   ├── register/register.html         ├── submit/submit.html
+│   ├── my_submissions/my_submissions.html
+│   ├── admin_dashboard/admin_dashboard.html
+│   └── add_course/add_course.html
+└── static/
+    ├── common/   theme.css  site.css  site.js
+    ├── vendor/   bootstrap.min.css  bootstrap.bundle.min.js
+    ├── img/      logo.png  logo-mark.png  logo-mark.ico  hero.png  about.png ...
+    │             Free.png  Free (1).ico   # الشعار الأصلي (محفوظ دون تعديل)
+    ├── uploads/  # صور الكورسات والطلبات المرفوعة
+    └── index/ about/ project/ login/ register/ submit/
+        my_submissions/ admin_dashboard/ add_course/   # لكل صفحة: &lt;page&gt;.css + &lt;page&gt;.js</pre>
+
+<!-- ============================== 4 ============================== -->
+<h2 data-toc="database"><span class="num">4.</span>توثيق قاعدة البيانات <span class="en">4 · Database Documentation</span></h2>
+<p>تحتوي قاعدة البيانات على ثلاثة جداول: <code>users</code> و<code>courses</code> (موجودان من الإصدار السابق) و<code>submissions</code> (جديد)، إضافة إلى جدول النظام <code>sqlite_sequence</code> الخاص بالترقيم التلقائي.</p>
+
+<div class="er">
+    <div class="entity">
+        <div class="head">users</div>
+        <div class="row"><span class="pk">PK</span> id INTEGER</div>
+        <div class="row">name TEXT</div>
+        <div class="row">email TEXT UNIQUE</div>
+        <div class="row">phone TEXT</div>
+        <div class="row">password TEXT (hash)</div>
+    </div>
+    <div class="entity">
+        <div class="head">submissions</div>
+        <div class="row"><span class="pk">PK</span> id INTEGER</div>
+        <div class="row"><span class="fk">FK</span> user_id → users.id (NULL)</div>
+        <div class="row">submitter_name / submitter_email</div>
+        <div class="row">submission_type skill|course</div>
+        <div class="row">title, description</div>
+        <div class="row">image_path, video_link</div>
+        <div class="row">status pending|approved|rejected</div>
+        <div class="row">rejection_reason</div>
+        <div class="row">created_at, reviewed_at, reviewed_by</div>
+    </div>
+    <div class="entity">
+        <div class="head">courses</div>
+        <div class="row"><span class="pk">PK</span> id INTEGER</div>
+        <div class="row">name, description</div>
+        <div class="row">image_path, video_link</div>
+        <div class="row">content_type course|skill</div>
+        <div class="row"><span class="fk">FK</span> submission_id → submissions.id (UNIQUE, NULL)</div>
+    </div>
+</div>
+<div class="er-links">
+    <b>العلاقات:</b> مستخدم واحد ← عدة طلبات (<code>submissions.user_id</code>، <code>ON DELETE SET NULL</code>). طلب واحد ← كورس منشور واحد على الأكثر (<code>courses.submission_id</code> مع فهرس فريد، <code>ON DELETE SET NULL</code>). الكورسات التي يضيفها المشرف مباشرة تكون <code>submission_id = NULL</code>.
+</div>
+
+<h3>جدول users — المستخدمون</h3>
+<table>
+    <thead><tr><th style="width:20%">العمود</th><th style="width:26%">النوع والقيود</th><th>الوصف</th></tr></thead>
+    <tbody>
+        <tr><td><code>id</code></td><td class="ltr">INTEGER PRIMARY KEY AUTOINCREMENT</td><td>المعرّف. لا يُعاد استخدامه بعد الحذف.</td></tr>
+        <tr><td><code>name</code></td><td class="ltr">TEXT NOT NULL</td><td>اسم المستخدم المعروض.</td></tr>
+        <tr><td><code>email</code></td><td class="ltr">TEXT UNIQUE NOT NULL</td><td>البريد الإلكتروني (اسم الدخول)، غير مكرر.</td></tr>
+        <tr><td><code>phone</code></td><td class="ltr">TEXT NOT NULL</td><td>رقم الهاتف.</td></tr>
+        <tr><td><code>password</code></td><td class="ltr">TEXT NOT NULL</td><td>بصمة كلمة المرور (Werkzeug scrypt). كلمات المرور القديمة غير المشفرة تُحوَّل تلقائيًا عند أول دخول ناجح.</td></tr>
+    </tbody>
+</table>
+<div class="note">حساب المشرف ليس صفًا في جدول <code>users</code>؛ بياناته معرّفة كثوابت <code>ADMIN_EMAIL</code> و<code>ADMIN_PASSWORD</code> داخل <code>app.py</code> (القيم غير مذكورة في هذا المستند).</div>
+
+<h3>جدول courses — المحتوى المنشور</h3>
+<table>
+    <thead><tr><th style="width:20%">العمود</th><th style="width:30%">النوع والقيود</th><th>الوصف</th></tr></thead>
+    <tbody>
+        <tr><td><code>id</code></td><td class="ltr">INTEGER PRIMARY KEY AUTOINCREMENT</td><td>المعرّف.</td></tr>
+        <tr><td><code>name</code></td><td class="ltr">TEXT NOT NULL</td><td>عنوان الكورس أو المهارة.</td></tr>
+        <tr><td><code>description</code></td><td class="ltr">TEXT NOT NULL</td><td>الوصف.</td></tr>
+        <tr><td><code>image_path</code></td><td class="ltr">TEXT NOT NULL</td><td>مسار الصورة <code>static/uploads/...</code>.</td></tr>
+        <tr><td><code>video_link</code></td><td class="ltr">TEXT</td><td>رابط فيديو اختياري.</td></tr>
+        <tr><td><code>content_type</code> <span class="pill approved">جديد</span></td><td class="ltr">TEXT NOT NULL DEFAULT 'course' CHECK IN ('course','skill')</td><td>نوع المحتوى المنشور. كل الكورسات السابقة أصبحت <code>course</code> تلقائيًا.</td></tr>
+        <tr><td><code>submission_id</code> <span class="pill approved">جديد</span></td><td class="ltr">INTEGER REFERENCES submissions(id) ON DELETE SET NULL + UNIQUE INDEX</td><td>الطلب الذي نُشر منه هذا العنصر. الفهرس الفريد يمنع نشر الطلب نفسه مرتين.</td></tr>
+    </tbody>
+</table>
+
+<h3>جدول submissions — طلبات الإضافة</h3>
+<table>
+    <thead><tr><th style="width:21%">العمود</th><th style="width:30%">النوع والقيود</th><th>الوصف</th></tr></thead>
+    <tbody>
+        <tr><td><code>id</code></td><td class="ltr">INTEGER PRIMARY KEY AUTOINCREMENT</td><td>المعرّف.</td></tr>
+        <tr><td><code>user_id</code></td><td class="ltr">INTEGER REFERENCES users(id) ON DELETE SET NULL</td><td>صاحب الطلب. يصبح <code>NULL</code> إذا حُذف حسابه، ويبقى الطلب محفوظًا.</td></tr>
+        <tr><td><code>submitter_name</code></td><td class="ltr">TEXT NOT NULL</td><td>نسخة من اسم صاحب الطلب لحظة الإرسال (تبقى بعد حذف الحساب).</td></tr>
+        <tr><td><code>submitter_email</code></td><td class="ltr">TEXT NOT NULL</td><td>نسخة من البريد لحظة الإرسال.</td></tr>
+        <tr><td><code>submission_type</code></td><td class="ltr">TEXT NOT NULL CHECK IN ('skill','course')</td><td>نوع الطلب.</td></tr>
+        <tr><td><code>title</code> / <code>description</code></td><td class="ltr">TEXT NOT NULL</td><td>العنوان (حتى 120 حرفًا) والوصف (حتى 2000 حرف) — يتحقق منهما الخادم.</td></tr>
+        <tr><td><code>image_path</code></td><td class="ltr">TEXT (NULL)</td><td>مسار الصورة. يُفرَّغ عند الرفض بعد حذف الملف.</td></tr>
+        <tr><td><code>video_link</code></td><td class="ltr">TEXT</td><td>رابط اختياري يبدأ بـ <code>http://</code> أو <code>https://</code>.</td></tr>
+        <tr><td><code>status</code></td><td class="ltr">TEXT NOT NULL DEFAULT 'pending' CHECK IN (...)</td><td>حالة الطلب (انظر أدناه).</td></tr>
+        <tr><td><code>rejection_reason</code></td><td class="ltr">TEXT</td><td>سبب الرفض الاختياري (حتى 500 حرف) ويظهر للمستخدم.</td></tr>
+        <tr><td><code>created_at</code></td><td class="ltr">TEXT NOT NULL</td><td>تاريخ ووقت الإرسال <code>YYYY-MM-DD HH:MM:SS</code>.</td></tr>
+        <tr><td><code>reviewed_at</code> / <code>reviewed_by</code></td><td class="ltr">TEXT</td><td>تاريخ المراجعة والبريد الإداري الذي راجع الطلب.</td></tr>
+    </tbody>
+</table>
+<p>الفهارس: <code>idx_submissions_user</code> على <code>user_id</code>، و<code>idx_submissions_status</code> على <code>status</code>، و<code>idx_courses_submission</code> (فريد) على <code>courses.submission_id</code>.</p>
+
+<h3>حالات الطلب</h3>
+<table>
+    <thead><tr><th style="width:22%">الحالة</th><th>المعنى</th></tr></thead>
+    <tbody>
+        <tr><td><span class="pill pending">pending</span> قيد المراجعة</td><td>الحالة الابتدائية الإجبارية لكل طلب جديد. لا يظهر للعامة.</td></tr>
+        <tr><td><span class="pill approved">approved</span> مقبول</td><td>وافق المشرف؛ نُسخ المحتوى إلى <code>courses</code> مرة واحدة ويظهر في صفحة «المهارات والكورسات».</td></tr>
+        <tr><td><span class="pill rejected">rejected</span> مرفوض</td><td>رفض المشرف؛ يبقى السجل للأرشفة ويراه صاحبه مع السبب، ولا يُنشر أبدًا.</td></tr>
+    </tbody>
+</table>
+<p>الانتقال مسموح فقط من <code>pending</code> إلى <code>approved</code> أو <code>rejected</code>. أي محاولة لمراجعة طلب سبقت مراجعته تُرفض.</p>
+
+<h3>كيف يتم القبول والنشر</h3>
+<p>صفحة العرض العامة تقرأ من جدول <code>courses</code> فقط، والطلبات لا تدخل هذا الجدول إلا عند القبول؛ لذلك يستحيل ظهور طلب قيد المراجعة أو مرفوض للعامة. عملية القبول تتم داخل <b>معاملة SQLite واحدة</b>:</p>
+<pre>BEGIN IMMEDIATE;                                   -- قفل الكتابة أولًا: لا قبولان متزامنان
+SELECT ... FROM submissions WHERE id = ?;          -- هل الطلب موجود وحالته pending؟
+UPDATE submissions SET status = 'approved', reviewed_at = ?, reviewed_by = ?
+       WHERE id = ? AND status = 'pending';
+INSERT INTO courses (name, description, image_path, video_link, content_type, submission_id)
+       VALUES (?, ?, ?, ?, ?, ?);
+COMMIT;                                            -- أو ROLLBACK كامل عند أي خطأ</pre>
+
+<h3>ترحيل قاعدة البيانات الآمن</h3>
+<ul>
+    <li>قبل الترحيل أُخذت نسخة احتياطية متسقة عبر <span class="ltr">SQLite Backup API</span> إلى <code>backups/</code>.</li>
+    <li>العمودان الجديدان يُضافان فقط إن لم يظهرا في <code>PRAGMA table_info(courses)</code>؛ والجدول والفهارس تُنشأ بـ <code>IF NOT EXISTS</code>.</li>
+    <li>لم يُحذف أي جدول أو سجل، وبقيت كل المعرّفات كما هي (تم التحقق بالاختبارات وبمقارنة النسخة الاحتياطية).</li>
+</ul>
+
+<!-- ============================== 5 ============================== -->
+<h2 data-toc="user"><span class="num">5.</span>وظائف المستخدم <span class="en">5 · User Functionality</span></h2>
+
+<h3>التسجيل</h3>
+<p>صفحة <code>/register</code>: الاسم، البريد، الهاتف، كلمة المرور. تُشفّر كلمة المرور قبل الحفظ، ويُرفض البريد المكرر برسالة واضحة، ثم يُوجَّه المستخدم إلى صفحة الدخول مع رسالة نجاح.</p>
+
+<h3>تسجيل الدخول والخروج</h3>
+<p>صفحة <code>/login</code> تتحقق أولًا من بيانات المشرف ثم من جدول المستخدمين. عند النجاح تُخزَّن في الجلسة القيم <code>user_id</code> و<code>user_name</code> و<code>is_admin</code>. المسار <code>/logout</code> يمسح الجلسة بالكامل.</p>
+
+<h3>تصفح المهارات والكورسات</h3>
+<p>صفحة <code>/project</code> (المهارات والكورسات) متاحة للمستخدمين المسجلين، وتعرض العناصر المنشورة فقط على شكل بطاقات بصورة 16:9 وشارة النوع، مع تبويبات تصفية: الكل / الكورسات / المهارات. يظهر زر الفيديو فقط إذا وُجد رابط.</p>
+
+<h3>إرسال مهارة أو كورس جديد</h3>
+<ol>
+    <li>من شريط التنقل يختار المستخدم «أضف مهارة / كورس» (<code>/submit</code>).</li>
+    <li>يختار النوع عبر بطاقتين: <b>مهارة</b> أو <b>كورس</b>.</li>
+    <li>يكتب العنوان والوصف، ويرفع صورة (PNG/JPG/GIF/WEBP حتى 5 ميجابايت) مع معاينة فورية، ورابط فيديو اختياري.</li>
+    <li>عند الإرسال يتحقق الخادم من كل الحقول ومن محتوى الصورة الحقيقي، ثم يحفظ الطلب بحالة <span class="pill pending">pending</span> مرتبطًا بحسابه.</li>
+    <li>تظهر رسالة «تم إرسال طلبك بنجاح، وهو الآن قيد مراجعة المشرف» ويُنقل إلى «طلباتي».</li>
+</ol>
+<p>حساب المشرف لا يستطيع استخدام هذه الصفحة (يُعاد توجيهه إلى لوحة التحكم)، لأنه ليس صفًا في جدول المستخدمين.</p>
+
+<h3>متابعة حالة الطلبات</h3>
+<p>صفحة <code>/my_submissions</code> (طلباتي) تعرض طلبات المستخدم الحالي فقط في بطاقات تحتوي: الصورة، العنوان، النوع، تاريخ الإرسال، تاريخ المراجعة، وشارة الحالة الملونة (برتقالي/أخضر/أحمر). الطلب المرفوض يعرض سبب الرفض، والمقبول يحتوي رابطًا لصفحة المهارات والكورسات. توجد تبويبات تصفية حسب الحالة وحالة فارغة تدعو لإرسال أول طلب.</p>
+
+<!-- ============================== 6 ============================== -->
+<h2 data-toc="admin"><span class="num">6.</span>وظائف المشرف <span class="en">6 · Admin Functionality</span></h2>
+
+<h3>مصادقة المشرف</h3>
+<p>يدخل المشرف من صفحة الدخول نفسها ببيانات معرّفة في <code>app.py</code>. تُضبط الجلسة على <code>is_admin = True</code>، وكل مسار إداري يتحقق من ذلك في الخادم.</p>
+
+<h3>لوحة التحكم</h3>
+<p>صفحة <code>/admin_dashboard</code> مع شريط تنقل إداري: لوحة التحكم، <b>طلبات الإضافة</b> (مع عدّاد للطلبات المعلقة)، المستخدمين، الكورسات، إضافة دورة، تسجيل الخروج. روابط الأقسام تعمل كمراسٍ داخل الصفحة، ويتم تمييز القسم الظاهر أثناء التمرير.</p>
+
+<h3>إدارة المستخدمين</h3>
+<p>جدول بالاسم والبريد والهاتف وزر حذف (POST مع تأكيد). عند حذف مستخدم تبقى طلباته محفوظة: قاعدة البيانات تجعل <code>user_id = NULL</code>، وتظهر للمشرف بعلامة «حساب محذوف» مع الاسم والبريد المحفوظين.</p>
+
+<h3>إدارة الكورسات</h3>
+<p>جدول بالمحتوى المنشور مع عمود النوع، واسم صاحب الطلب إن كان العنصر منشورًا من طلب، وزر حذف بتأكيد. صفحة <code>/add_course</code> تسمح للمشرف بإضافة كورس مباشرة كما في الإصدار السابق.</p>
+
+<h3>إدارة طلبات الإضافة — Submission Requests</h3>
+<ul>
+    <li>جدول بكل الطلبات: الصورة المصغرة والعنوان، النوع، اسم صاحب الطلب وبريده، تاريخ الإرسال، الحالة.</li>
+    <li>تبويبات تصفية مع العدد: الكل / قيد المراجعة / مقبولة / مرفوضة (يُفتح افتراضيًا على قيد المراجعة إن وُجدت).</li>
+    <li>زر «التفاصيل» يفتح نافذة بالصورة الكاملة والوصف الكامل ورابط الفيديو وبيانات المراجعة وسبب الرفض.</li>
+    <li>زرا «قبول» و«رفض» يظهران للطلبات المعلقة فقط، وكل منهما يفتح نافذة تأكيد؛ نافذة الرفض تحتوي حقلًا اختياريًا لسبب الرفض.</li>
+</ul>
+
+<h3>سير القبول والرفض</h3>
+<table>
+    <thead><tr><th style="width:18%">الإجراء</th><th>ما يحدث في الخادم</th></tr></thead>
+    <tbody>
+        <tr><td><b>قبول</b></td><td>التحقق من الصلاحية وCSRF ← معاملة واحدة: التأكد أن الحالة <code>pending</code> ← تغييرها إلى <code>approved</code> مع وقت المراجعة ← إدراج العنصر في <code>courses</code> بنوعه وربطه بالطلب ← <code>COMMIT</code>. أي فشل يُرجع كل شيء كما كان.</td></tr>
+        <tr><td><b>رفض</b></td><td>التحقق من الصلاحية وCSRF ← معاملة: التأكد أن الحالة <code>pending</code> ← تغييرها إلى <code>rejected</code> مع السبب وتفريغ <code>image_path</code> ← <code>COMMIT</code> ← حذف ملف الصورة من القرص. السجل يبقى، ولا يُنشر شيء.</td></tr>
+        <tr><td><b>تكرار</b></td><td>أي محاولة ثانية لقبول أو رفض طلب تمت مراجعته تُرفض برسالة «تمت مراجعة هذا الطلب مسبقًا».</td></tr>
+    </tbody>
+</table>
+
+<!-- ============================== 7 ============================== -->
+<h2 data-toc="auth"><span class="num">7.</span>المصادقة والصلاحيات والأمان <span class="en">7 · Authentication &amp; Authorization</span></h2>
+
+<h3>تشفير كلمات المرور</h3>
+<p>تُخزَّن كلمات المرور كبصمات <span class="ltr">Werkzeug (scrypt)</span>. عند الدخول تُقارن بـ <code>check_password_hash</code>. الحسابات القديمة ذات كلمات المرور النصية تُدعم مؤقتًا: بعد أول دخول ناجح تُستبدل كلمة المرور ببصمتها تلقائيًا.</p>
+
+<h3>إدارة الجلسات</h3>
+<ul>
+    <li>جلسة Flask موقّعة بمفتاح <code>SECRET_KEY</code> يُقرأ من متغير البيئة. إن لم يُضبط، يتوقف التطبيق برسالة واضحة، باستثناء التشغيل المحلي بـ <code>python app.py</code> الذي يستخدم مفتاح تطوير مع تحذير.</li>
+    <li>ملف تعريف الجلسة بإعداد <code>SESSION_COOKIE_SAMESITE = 'Lax'</code> و<code>HttpOnly</code> (افتراضي Flask).</li>
+</ul>
+
+<h3>المسارات المحمية</h3>
+<table>
+    <thead><tr><th style="width:26%">مستوى الوصول</th><th>المسارات</th></tr></thead>
+    <tbody>
+        <tr><td>عام</td><td><code>/</code> <code>/login</code> <code>/register</code> <code>/about</code> <code>/logout</code></td></tr>
+        <tr><td>مستخدم مسجّل</td><td><code>/index</code> <code>/project</code></td></tr>
+        <tr><td>مستخدم عادي فقط (ليس المشرف)</td><td><code>/submit</code> <code>/my_submissions</code></td></tr>
+        <tr><td>المشرف فقط</td><td><code>/admin_dashboard</code> <code>/add_course</code> <code>/delete_user/&lt;id&gt;</code> <code>/delete_course/&lt;id&gt;</code> <code>/admin/submissions/&lt;id&gt;/approve</code> <code>/admin/submissions/&lt;id&gt;/reject</code></td></tr>
+    </tbody>
+</table>
+<p>الصلاحية تُتحقق دائمًا في Flask؛ إخفاء الأزرار في الواجهة ليس وسيلة حماية. المستخدم العادي أو الزائر الذي يرسل طلب POST مباشرة إلى مسار القبول يُعاد توجيهه إلى صفحة الدخول ولا يتغير أي شيء.</p>
+
+<h3>ملكية الطلبات</h3>
+<p>صفحة «طلباتي» تستعلم <code>WHERE user_id = session['user_id']</code> فقط، ولا يوجد أي مسار يستقبل معرّف طلب من المستخدم لعرضه؛ لذلك لا يمكن الاطلاع على طلبات مستخدم آخر بتغيير الرابط أو المعاملات. إذا حُذف الحساب أثناء جلسة مفتوحة، يرفض <code>/submit</code> الحفظ ويطلب تسجيل الدخول من جديد.</p>
+
+<h3>الحماية من CSRF</h3>
+<p>يُنشأ رمز عشوائي <code>secrets.token_hex(32)</code> لكل جلسة، ويُضاف كحقل مخفي <code>csrf_token</code> في كل نموذج POST. الدالة <code>check_csrf_token</code> (<code>before_request</code>) تقارنه بـ <code>hmac.compare_digest</code> وترفض أي طلب POST بلا رمز صحيح بالرمز <code>400</code>. تشمل الحماية: الدخول، التسجيل، إرسال الطلب، القبول، الرفض، حذف المستخدم، حذف الكورس، وإضافة كورس.</p>
+
+<h3>أمان رفع الصور</h3>
+<ul>
+    <li>التحقق من الامتداد: <code>png, jpg, jpeg, gif, webp</code>.</li>
+    <li>التحقق من النوع الحقيقي من أول بايتات الملف (Magic bytes) ومطابقته للامتداد.</li>
+    <li>حد أقصى 5 ميجابايت يُفرض في الخادم.</li>
+    <li>اسم عشوائي <code>uuid4</code> وكتابة حصرية <code>"xb"</code> تمنع استبدال أي ملف.</li>
+    <li>حذف الملف إذا فشل حفظ الطلب، وحذف صورة الطلب المرفوض.</li>
+</ul>
+
+<!-- ============================== 8 ============================== -->
+<h2 data-toc="routes"><span class="num">8.</span>مسارات التطبيق <span class="en">8 · Application Routes</span></h2>
+<table>
+    <thead><tr><th style="width:31%">المسار</th><th style="width:12%">الطريقة</th><th>الغرض</th><th style="width:16%">الوصول</th></tr></thead>
+    <tbody>
+        <tr><td><code>/</code></td><td>GET</td><td>إعادة توجيه إلى صفحة الدخول.</td><td>عام</td></tr>
+        <tr><td><code>/register</code></td><td>GET, POST</td><td>إنشاء حساب مستخدم.</td><td>عام</td></tr>
+        <tr><td><code>/login</code></td><td>GET, POST</td><td>تسجيل دخول المستخدم أو المشرف.</td><td>عام</td></tr>
+        <tr><td><code>/logout</code></td><td>GET</td><td>مسح الجلسة.</td><td>عام</td></tr>
+        <tr><td><code>/index</code></td><td>GET</td><td>الصفحة الرئيسية.</td><td>مسجّل</td></tr>
+        <tr><td><code>/about</code></td><td>GET</td><td>صفحة «ماذا نقدم».</td><td>عام</td></tr>
+        <tr><td><code>/project</code></td><td>GET, POST*</td><td>عرض المهارات والكورسات المنشورة.</td><td>مسجّل</td></tr>
+        <tr><td><code>/submit</code> <span class="pill approved">جديد</span></td><td>GET, POST</td><td>نموذج إرسال مهارة أو كورس (يبدأ <code>pending</code>).</td><td>مستخدم عادي</td></tr>
+        <tr><td><code>/my_submissions</code> <span class="pill approved">جديد</span></td><td>GET</td><td>طلبات المستخدم الحالي وحالاتها.</td><td>مستخدم عادي</td></tr>
+        <tr><td><code>/admin_dashboard</code> <span class="pill pending">معدّل</span></td><td>GET</td><td>لوحة المشرف: الطلبات، المستخدمون، الكورسات.</td><td>المشرف</td></tr>
+        <tr><td><code>/admin/submissions/&lt;id&gt;/approve</code> <span class="pill approved">جديد</span></td><td>POST</td><td>قبول طلب ونشره في معاملة واحدة.</td><td>المشرف</td></tr>
+        <tr><td><code>/admin/submissions/&lt;id&gt;/reject</code> <span class="pill approved">جديد</span></td><td>POST</td><td>رفض طلب مع سبب اختياري.</td><td>المشرف</td></tr>
+        <tr><td><code>/add_course</code></td><td>GET, POST</td><td>إضافة كورس مباشرة.</td><td>المشرف</td></tr>
+        <tr><td><code>/delete_user/&lt;id&gt;</code></td><td>POST</td><td>حذف مستخدم (طلباته تبقى).</td><td>المشرف</td></tr>
+        <tr><td><code>/delete_course/&lt;id&gt;</code></td><td>POST</td><td>حذف عنصر منشور.</td><td>المشرف</td></tr>
+        <tr><td><code>/add_user</code></td><td>GET, POST</td><td>مسار قديم بلا قالب (<code>add_user.html</code> غير موجود منذ النسخة الأصلية).</td><td>المشرف</td></tr>
+        <tr><td><code>/courses</code></td><td>GET</td><td>مسار قديم بلا قالب (<code>courses.html</code> غير موجود).</td><td>المشرف</td></tr>
+        <tr><td><code>/food_menu</code></td><td>GET</td><td>مسار قديم بلا قالب (<code>food_menu.html</code> غير موجود).</td><td>عام</td></tr>
+        <tr><td><code>/static/&lt;path&gt;</code></td><td>GET</td><td>الملفات الثابتة (يقدمها Flask).</td><td>عام</td></tr>
+    </tbody>
+</table>
+<p>* المسار <code>/project</code> يقبل POST منذ النسخة الأصلية لكنه لا يستخدمه. المسارات القديمة الثلاثة الأخيرة أُبقيت كما في المرجع الأصلي ولا يوجد رابط إليها في الواجهة.</p>
+
+<!-- ============================== 9 ============================== -->
+<h2 data-toc="workflow"><span class="num">9.</span>سير عمل طلبات الإضافة <span class="en">9 · Submission Workflow</span></h2>
+<div class="flow">
+    <div class="box"><b>1. المستخدم</b> يسجّل الدخول ويفتح «أضف مهارة / كورس»</div>
+    <div class="arrow">▼</div>
+    <div class="box"><b>2. النموذج</b> النوع + العنوان + الوصف + الصورة + رابط اختياري — مع <span class="ltr">csrf_token</span></div>
+    <div class="arrow">▼</div>
+    <div class="box dark"><b>3. Flask</b> CSRF ← تسجيل الدخول وليس مشرفًا ← الحساب موجود ← التحقق من الحقول ← فحص الصورة وحفظها باسم فريد</div>
+    <div class="arrow">▼</div>
+    <div class="box amber"><b>4. الحفظ</b> INSERT في <span class="ltr">submissions</span> بحالة <b>pending</b> — لا يظهر للعامة</div>
+    <div class="arrow">▼</div>
+    <div class="box"><b>5. المشرف</b> يرى الطلب في «طلبات الإضافة» ويفتح التفاصيل</div>
+    <div class="arrow">▼</div>
+    <div class="split">
+        <div class="box green"><b>6أ. قبول</b> (بعد التأكيد)<br>معاملة واحدة: <span class="ltr">pending → approved</span> + إدراج في <span class="ltr">courses</span><br>يظهر في «المهارات والكورسات»</div>
+        <div class="box red"><b>6ب. رفض</b> (بعد التأكيد + سبب اختياري)<br><span class="ltr">pending → rejected</span>، يبقى السجل، تُحذف الصورة<br>لا يُنشر أبدًا</div>
+    </div>
+    <div class="arrow">▼</div>
+    <div class="box"><b>7. المستخدم</b> يرى الحالة الجديدة في «طلباتي»: <span class="pill approved">مقبول</span> أو <span class="pill rejected">مرفوض</span> مع السبب</div>
+</div>
+<h3>ضمانات سير العمل</h3>
+<ul>
+    <li><b>لا نشر قبل القبول:</b> العرض العام يقرأ من <code>courses</code> فقط.</li>
+    <li><b>لا تكرار:</b> شرط <code>status = 'pending'</code> + <code>BEGIN IMMEDIATE</code> + الفهرس الفريد على <code>submission_id</code>. اختُبر بستة طلبات قبول متزامنة فنُشر عنصر واحد فقط.</li>
+    <li><b>ذرّية:</b> إذا فشل الإدراج في <code>courses</code> تعود حالة الطلب إلى <code>pending</code> ولا يُنشر شيء (اختُبر بإجبار الإدراج على الفشل).</li>
+    <li><b>لا يمكن للمستخدم تغيير الحالة:</b> لا يوجد أي مسار للمستخدم يغيّر <code>status</code>، ومسارات المراجعة للمشرف فقط.</li>
+</ul>
+
+<!-- ============================== 10 ============================== -->
+<h2 data-toc="frontend"><span class="num">10.</span>هيكل الواجهة الأمامية <span class="en">10 · Frontend Structure</span></h2>
+<p>لكل صفحة مجلد خاص يحتوي ملف HTML في <code>templates/&lt;page&gt;/</code> وملفي CSS وJavaScript في <code>static/&lt;page&gt;/</code>. الأجزاء المشتركة في <code>templates/partials/</code> والأنماط المشتركة في <code>static/common/</code>. كل الصفحات <code>dir="rtl"</code> وبخط Cairo.</p>
+<table>
+    <thead><tr><th style="width:17%">الصفحة</th><th style="width:30%">HTML</th><th style="width:25%">CSS</th><th>JavaScript</th></tr></thead>
+    <tbody>
+        <tr><td>index</td><td>القسم الافتتاحي، بطاقات الورش، البرامج التعليمية</td><td>تصميم القسم الافتتاحي والبطاقات</td><td>لا سلوك خاص (المشترك في <code>site.js</code>)</td></tr>
+        <tr><td>about</td><td>ترويسة + أشرطة المواد مع النسب</td><td>بطاقة المهارات وأشرطة التقدم</td><td>ملء الأشرطة عند ظهورها (IntersectionObserver)</td></tr>
+        <tr><td>project</td><td>بطاقات المحتوى المنشور مع شارة النوع</td><td>شبكة البطاقات وتبويبات التصفية</td><td>تصفية حسب النوع: كورس / مهارة</td></tr>
+        <tr><td>login / register</td><td>بطاقة مع الشعار الكامل ونموذج</td><td>خلفية متدرجة وبطاقة الدخول</td><td>اهتزاز الحقول الفارغة عند الإرسال</td></tr>
+        <tr><td>submit</td><td>اختيار النوع، الحقول، منطقة رفع الصورة</td><td>بطاقات الاختيار ومنطقة الرفع</td><td>معاينة الصورة، فحص مبدئي للنوع والحجم، السحب والإفلات، عدّاد الوصف</td></tr>
+        <tr><td>my_submissions</td><td>بطاقات الطلبات بالحالة والتواريخ وسبب الرفض</td><td>ألوان حدود البطاقة حسب الحالة</td><td>تصفية حسب الحالة</td></tr>
+        <tr><td>admin_dashboard</td><td>أقسام الطلبات والمستخدمين والكورسات + نافذتا التأكيد والتفاصيل</td><td>الجداول، الشارات، نافذة التفاصيل</td><td>تمييز القسم الحالي، تصفية الطلبات، نافذة التفاصيل، تأكيد القبول/الرفض/الحذف</td></tr>
+        <tr><td>add_course</td><td>نموذج إضافة كورس للمشرف</td><td>بطاقة النموذج</td><td>لا سلوك خاص (تحقق المتصفح المدمج)</td></tr>
+    </tbody>
+</table>
+<h3>الأجزاء المشتركة</h3>
+<table>
+    <thead><tr><th style="width:24%">الملف</th><th>المسؤولية</th></tr></thead>
+    <tbody>
+        <tr><td><code>partials/head.html</code></td><td>خط Cairo، Font Awesome، Bootstrap، <code>theme.css</code>.</td></tr>
+        <tr><td><code>partials/navbar.html</code></td><td>شريط تنقل الأعضاء؛ التبويب النشط يُحدد بـ <code>request.endpoint</code>؛ روابط «أضف مهارة / كورس» و«طلباتي» تظهر للمستخدم العادي فقط.</td></tr>
+        <tr><td><code>partials/admin_navbar.html</code></td><td>شريط المشرف مع عدّاد الطلبات المعلقة.</td></tr>
+        <tr><td><code>partials/brand.html</code></td><td>الشعار المختصر واسم «تبادل مهارات»، ويرتبط دائمًا بالصفحة الرئيسية.</td></tr>
+        <tr><td><code>partials/flash.html</code></td><td>عرض رسائل <code>flash</code> (ويستهلكها) في الصفحة التي يصل إليها التوجيه.</td></tr>
+        <tr><td><code>common/theme.css</code></td><td>نظام التصميم: الألوان، الحواف، الظلال، الأزرار، النماذج، الشارات، التبويبات، النوافذ، تصحيحات RTL لـ Bootstrap 5.0.</td></tr>
+        <tr><td><code>common/site.css</code> / <code>site.js</code></td><td>تخطيط صفحات الأعضاء والتذييل؛ ظل شريط التنقل وزر العودة للأعلى.</td></tr>
+    </tbody>
+</table>
+<h3>الهوية البصرية</h3>
+<p>حُفظ الشعار الأصلي (<code>Free.png</code> و<code>Free (1).ico</code>) دون تعديل لأنه يحمل الاسم القديم «نتعلم». أُنشئ منه ملفان: <code>logo-mark.png/.ico</code> (رسم الرأس فقط، لشريط التنقل وأيقونة المتصفح) و<code>logo.png</code> (الشعار الكامل مع الاسم «تبادل مهارات» في الموضع نفسه، لصفحتي الدخول والتسجيل وغلاف هذا المستند).</p>
+
+<!-- ============================== 11 ============================== -->
+<h2 data-toc="install"><span class="num">11.</span>التثبيت والتشغيل <span class="en">11 · Installation &amp; Running</span></h2>
+<h3>1) تجهيز بيئة بايثون</h3>
+<pre>cd skills
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate</pre>
+<h3>2) تثبيت المتطلبات</h3>
+<pre>pip install -r requirements.txt     # Flask (ومعه Werkzeug و Jinja2)</pre>
+<h3>3) تهيئة قاعدة البيانات</h3>
+<p>لا يلزم أمر منفصل: <code>init_db()</code> يعمل تلقائيًا عند تحميل التطبيق، فينشئ الجداول الناقصة ويضيف الأعمدة الجديدة دون المساس بالبيانات. يُنصح بأخذ نسخة احتياطية قبل أي ترقية:</p>
+<pre>python3 -c "import sqlite3; s=sqlite3.connect('database.db'); d=sqlite3.connect('backups/db-backup.db'); s.backup(d)"</pre>
+<h3>4) متغيرات البيئة</h3>
+<table>
+    <thead><tr><th style="width:24%">المتغير</th><th>الاستخدام</th></tr></thead>
+    <tbody>
+        <tr><td><code>SECRET_KEY</code></td><td>إجباري في الإنتاج لتوقيع الجلسات. مثال توليد قيمة: <code>python3 -c "import secrets; print(secrets.token_hex(32))"</code></td></tr>
+        <tr><td><code>DATABASE_PATH</code></td><td>اختياري: مسار قاعدة بيانات بديلة (مثل نسخة للاختبار). الافتراضي <code>database.db</code>.</td></tr>
+    </tbody>
+</table>
+<h3>5) تشغيل التطبيق</h3>
+<pre># تطوير محلي (وضع debug، مفتاح تطوير مع تحذير إن لم يُضبط SECRET_KEY)
+python app.py
+
+# أو بمفتاح سري صريح
+export SECRET_KEY="&lt;random-hex&gt;"
+flask --app app run</pre>
+<p>ثم افتح <span class="ltr">http://127.0.0.1:5000</span>.</p>
+<div class="warn">في وضع <code>python app.py</code> يعيد Flask تحميل التطبيق عند تعديل <code>app.py</code>، وبالتالي يُنفَّذ <code>init_db()</code> على قاعدة البيانات الفعلية. الترحيل إضافي وآمن، لكن خذ نسخة احتياطية قبل تعديل المخطط مستقبلًا.</div>
+
+<!-- ============================== 12 ============================== -->
+<h2 data-toc="testing"><span class="num">12.</span>الاختبارات ونتائجها <span class="en">12 · Testing</span></h2>
+<p>نُفذت الاختبارات الآلية بعميل اختبار Flask (<code>app.test_client()</code>) على <b>نسخة مؤقتة</b> من قاعدة البيانات أُخذت من النسخة الاحتياطية السابقة للترحيل (عبر <code>DATABASE_PATH</code>)، وبمجلد رفع مؤقت؛ فلم تُمس البيانات الحقيقية. النتيجة النهائية: <span class="ok">81 من 81 اختبارًا ناجحًا</span>.</p>
+<table>
+    <thead><tr><th style="width:26%">المجموعة</th><th>ما تم التحقق منه</th><th style="width:10%">النتيجة</th></tr></thead>
+    <tbody>
+        <tr><td>الترحيل وسلامة البيانات</td><td>إضافة الأعمدة والجدول؛ بقاء المستخدمين والكورسات والمعرّفات كما هي؛ الكورسات القديمة <code>course</code>؛ تكرار الترحيل لا يغيّر المخطط؛ <code>integrity_check</code>؛ تفعيل المفاتيح الأجنبية؛ الفهرس الفريد.</td><td class="ok">10/10</td></tr>
+        <tr><td>CSRF</td><td>رفض POST بلا رمز أو برمز خاطئ (400)؛ وجود الحقل في النماذج.</td><td class="ok">3/3</td></tr>
+        <tr><td>الحسابات</td><td>التسجيل، البريد المكرر، الدخول، الدخول الخاطئ، ترقية كلمة المرور النصية.</td><td class="ok">5/5</td></tr>
+        <tr><td>إرسال الطلبات</td><td>اشتراط الدخول؛ منع المشرف؛ إرسال مهارة وكورس بحالة pending؛ حفظ الاسم والبريد؛ أسماء صور فريدة؛ رسالة التأكيد؛ عدم الظهور للعامة.</td><td class="ok">9/9</td></tr>
+        <tr><td>التحقق من المدخلات والصور</td><td>نوع مفقود/غير صالح، عنوان فارغ، بلا صورة، امتداد غير مسموح، محتوى مزيف، عدم تطابق الامتداد، أكبر من 5MB، رابط فيديو خطير؛ لا سجلات ولا ملفات متبقية.</td><td class="ok">11/11</td></tr>
+        <tr><td>الملكية والصلاحيات</td><td>كل مستخدم يرى طلباته فقط؛ تجاهل معاملات الرابط؛ لا مسار لعرض طلب بمعرّفه؛ منع المستخدم والزائر من القبول/الرفض؛ GET على القبول = 405؛ رفض قبول المشرف بلا رمز CSRF.</td><td class="ok">8/8</td></tr>
+        <tr><td>لوحة المشرف</td><td>ظهور قسم «طلبات الإضافة» باسم صاحب الطلب وبريده؛ عدّاد الطلبات المعلقة في الشريط.</td><td class="ok">2/2</td></tr>
+        <tr><td>القبول</td><td>تغيير الحالة وبيانات المراجعة؛ النشر مرة واحدة بالنوع والصورة؛ الظهور العام؛ رفض القبول الثاني؛ منع رفض المقبول؛ منع التكرار على مستوى قاعدة البيانات؛ 6 طلبات متزامنة ← عنصر واحد؛ التراجع الكامل عند فشل الإدراج مع رسالة خطأ.</td><td class="ok">10/10</td></tr>
+        <tr><td>الرفض</td><td>الحالة والسبب وبقاء السجل؛ حذف الصورة؛ عدم النشر؛ ظهور السبب للمستخدم؛ منع قبول المرفوض؛ معرّف غير موجود.</td><td class="ok">6/6</td></tr>
+        <tr><td>حذف المستخدم</td><td>بقاء طلباته مع <code>user_id = NULL</code> والاسم؛ بقاء المحتوى المنشور؛ علامة «حساب محذوف»؛ رفض الإرسال من جلسة حساب محذوف.</td><td class="ok">5/5</td></tr>
+        <tr><td>الوظائف السابقة</td><td>إضافة كورس وحذفه، GET على الحذف = 405، حماية لوحة المشرف، الصفحات العامة والمحمية، بقاء السجلات الأصلية، تسجيل الخروج.</td><td class="ok">8/8</td></tr>
+        <tr><td>الهوية والملفات الثابتة</td><td>كل الصفحات تستخدم «تبادل مهارات» ولا تحتوي الاسم القديم؛ كل روابط <code>/static</code> تعمل؛ التبويب النشط؛ إخفاء روابط الإرسال عن المشرف.</td><td class="ok">4/4</td></tr>
+    </tbody>
+</table>
+<h3>الفحص المرئي في المتصفح</h3>
+<ul>
+    <li>عرض كل الصفحات على عرض سطح المكتب (1280px) والهاتف (375px) دون تمرير أفقي، مع قائمة التنقل المطوية في الهاتف.</li>
+    <li>اختيار نوع الطلب، صفحة «طلباتي» بالحالات الثلاث، نافذة التفاصيل، ونافذة الرفض بحقل السبب في لوحة المشرف.</li>
+    <li>عدم وجود أخطاء في وحدة التحكم (Console).</li>
+    <li>رفع ملف صورة من داخل المتصفح لم يُختبر يدويًا (أداة المتصفح المستخدمة لا تدعم اختيار الملفات)، وهو مغطى بالاختبارات الآلية للخادم.</li>
+</ul>
+
+<!-- ============================== 13 ============================== -->
+<h2 data-toc="future"><span class="num">13.</span>تحسينات مستقبلية <span class="en">13 · Future Improvements</span></h2>
+<div class="note">ما يلي اقتراحات <b>غير منفذة</b>، منفصلة عن الميزات الموصوفة في الأقسام السابقة.</div>
+<ul>
+    <li>نقل بيانات المشرف من ثوابت داخل <code>app.py</code> إلى متغيرات بيئة أو إلى جدول مستخدمين بصلاحية <code>admin</code> مع كلمة مرور مشفرة.</li>
+    <li>تحويل <code>/logout</code> إلى طلب POST محمي بـ CSRF.</li>
+    <li>حذف ملفات الصور عند حذف كورس منشور، وتنظيف الصور اليتيمة القديمة في <code>uploads</code>.</li>
+    <li>إشعار المستخدم بالبريد الإلكتروني عند قبول طلبه أو رفضه.</li>
+    <li>السماح للمستخدم بتعديل طلب مرفوض وإعادة إرساله.</li>
+    <li>ترقيم الصفحات (Pagination) والبحث في جدول الطلبات عند ازدياد عددها.</li>
+    <li>صفحة تفاصيل لكل مهارة أو كورس منشور.</li>
+    <li>تحديد معدل محاولات الدخول (Rate limiting) للحماية من التخمين.</li>
+    <li>إزالة المسارات القديمة التي لا تملك قوالب (<code>/add_user</code>, <code>/courses</code>, <code>/food_menu</code>) أو إكمالها.</li>
+    <li>توحيد رسائل النظام القديمة (الإنجليزية) إلى العربية.</li>
+</ul>
+
+</body>
+</html>

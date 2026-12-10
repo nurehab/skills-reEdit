@@ -1,0 +1,17 @@
+{# Shows a video: an uploaded file, a YouTube/Vimeo link (embedded) or any other link (a button).
+   Expects `video_url` and/or `video_path`. #}
+{% if video_path %}
+    <video class="video-player" src="{{ video_path | image_url }}" controls preload="metadata" playsinline></video>
+{% elif video_url and video_url | video_embed %}
+    <div class="video-frame">
+        <iframe src="{{ video_url | video_embed }}" title="فيديو" loading="lazy" allowfullscreen
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+{% elif video_url %}
+    <a class="video-link" href="{{ video_url }}" target="_blank" rel="noopener noreferrer">
+        <span class="video-link-icon"><i class="fas fa-play"></i></span>
+        <span><b>شاهد الفيديو</b><small dir="ltr">{{ video_url | truncate(60, True) }}</small></span>
+        <i class="fas fa-external-link-alt"></i>
+    </a>
+{% endif %}

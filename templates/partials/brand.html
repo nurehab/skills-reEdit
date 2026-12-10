@@ -1,0 +1,10 @@
+{# Site logo + name, always linking to the home page.
+   Optional: brand_class (extra classes), brand_badge (small label after the name). #}
+<a class="brand{% if brand_class %} {{ brand_class }}{% endif %}" href="{{ url_for('index') }}" aria-label="تبادل مهارات — الصفحة الرئيسية">
+    <img class="brand-logo" src="{{ url_for('static', filename='img/logo-mark.png') }}" alt="شعار تبادل مهارات">
+    <span class="brand-text">
+        <span class="brand-name">تبادل مهارات</span>
+        <span class="brand-sub">SKILL EXCHANGE</span>
+    </span>
+    {% if brand_badge %}<span class="admin-badge">{{ brand_badge }}</span>{% endif %}
+</a>

@@ -1,0 +1,21 @@
+{# Admin top bar: page title on the right; theme toggle and admin badge on the left.
+   Expects `page_title`. #}
+<header class="admin-topbar">
+    <div class="admin-topbar-title">
+        <button class="admin-menu-btn d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#adminNav"
+                aria-controls="adminNav" aria-expanded="false" aria-label="القائمة">
+            <span class="fa fa-bars"></span>
+        </button>
+        <div>
+            <span class="admin-topbar-kicker">لوحة الإدارة</span>
+            <h1>{{ page_title }}</h1>
+        </div>
+    </div>
+    <div class="admin-topbar-actions">
+        <button type="button" class="theme-toggle" aria-label="تبديل الوضع الليلي والنهاري" title="الوضع الليلي / النهاري"><i class="fas fa-moon"></i></button>
+        <div class="admin-topbar-user">
+            <span class="admin-shield" aria-hidden="true"><i class="fas fa-shield-alt"></i></span>
+            <span class="d-none d-sm-inline">{{ session.get('user_name', 'Admin') }}</span>
+        </div>
+    </div>
+</header>

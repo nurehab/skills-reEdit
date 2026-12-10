@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <title>تبادل مهارات | Skill Exchange</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="{{ url_for('static', filename='img/logo-mark.ico') }}" rel="icon">
+    {% include 'partials/head.html' %}
+    <link href="{{ url_for('static', filename='common/site.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='index/index.css') }}" rel="stylesheet">
+</head>
+
+<body>
+    {% include 'partials/navbar.html' %}
+
+    <!-- Hero -->
+    <header class="home-hero">
+        <div class="container">
+            <div class="row align-items-center gx-4 gy-5">
+                <div class="col-lg-7 hero-copy">
+                    <span class="hero-eyebrow">تبادل مهارات · Skill Exchange</span>
+                    <h1>مرحبًا بكم في منصة <span class="hero-accent">تبادل مهارات</span></h1>
+                    <p class="hero-lead">نسعى نوفير دروس قصيره  على مبادئ أساسية في التطور والابداع والتعليم</p>
+                    <div class="hero-actions">
+                        <a href="{{ url_for('project') }}" target="_blank" rel="noopener noreferrer" class="btn btn-light-solid btn-lg">
+                            <i class="fas fa-search"></i> المزيد من المعلومات
+                        </a>
+                        {% if session.get('user_id') and not session.get('is_admin') %}
+                            <a href="{{ url_for('submit') }}" class="btn btn-on-dark btn-lg"><i class="fas fa-plus"></i> أضف مهارة / كورس</a>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="col-lg-5 text-center">
+                    <div class="hero-visual">
+                        <img class="hero-image img-fluid" src="{{ url_for('static', filename='img/hero.png') }}" alt="صورة تعريفية">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container page-flash">{% include 'partials/flash.html' %}</div>
+
+    <!-- Features -->
+    <section class="section features">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <article class="feature-card surface-card">
+                        <div class="feature-media feature-media--violet">
+                            <img src="{{ url_for('static', filename='img/icdl2.jpg') }}" alt="نشاط تعليمي">
+                        </div>
+                        <div class="feature-body">
+                            <h3>ورش عمل تعليمية</h3>
+                            <a href="https://www.youtube.com/watch?v=3kjDExnUnRQ&list=PLBYJSOYbCXnDglV7JlmJKV3dwwVZEZ662" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm">مشاهدة الورشة <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <article class="feature-card surface-card">
+                        <div class="feature-media feature-media--teal">
+                            <img src="{{ url_for('static', filename='img/download1.jpg') }}" alt="نشاط تعليمي">
+                        </div>
+                        <div class="feature-body">
+                            <h3>أنشطة تفاعلية</h3>
+                            <a href="https://www.youtube.com/watch?v=9Gf5f8xvnis&list=PLroS9tRyoUGpBwtwq8NUI85KnOQdVu7v7" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm">اكتشف المزيد <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-12 col-lg-4">
+                    <article class="feature-card surface-card">
+                        <div class="feature-media feature-media--pink">
+                            <img src="{{ url_for('static', filename='img/download33.jpg') }}" alt="نشاط تعليمي">
+                        </div>
+                        <div class="feature-body">
+                            <h3>برامج تطوير مهارات</h3>
+                            <a href="https://www.youtube.com/watch?v=NzyuxPtrRRM&list=PLxIvc-MGOs6ib0oK1z9C46DeKd9rRcSMY" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm">التسجيل الآن <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs -->
+    <section class="section section-tight programs">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="eyebrow">برامجنا التعليمية</span>
+                    <h2>نساعد المجتمع  على اكتساب المهارات الأساسية</h2>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <article class="program-card surface-card">
+                        <span class="program-icon program-icon--violet"><i class="fas fa-palette"></i></span>
+                        <h3>تنمية المهارات الإبداعية</h3>
+                        <ul class="program-list">
+                            <li>ورش عمل فنية</li>
+                            <li>أنشطة تفاعلية</li>
+                        </ul>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <article class="program-card surface-card">
+                        <span class="program-icon program-icon--teal"><i class="fas fa-laptop"></i></span>
+                        <h3>الأساسيات الرقمية</h3>
+                        <ul class="program-list">
+                            <li>مقدمة في الحاسوب</li>
+                            <li>ألعاب تعليمية</li>
+                        </ul>
+                    </article>
+                </div>
+                <div class="col-md-12 col-lg-4">
+                    <article class="program-card surface-card">
+                        <span class="program-icon program-icon--amber"><i class="fas fa-users"></i></span>
+                        <h3>التواصل والتعاون</h3>
+                        <ul class="program-list">
+                            <li>أنشطة جماعية</li>
+                            <li>مشاريع مشتركة</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% include 'partials/footer.html' %}
+
+    {% include 'partials/scripts.html' %}
+    <script src="{{ url_for('static', filename='index/index.js') }}"></script>
+</body>
+
+</html>

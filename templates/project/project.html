@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <title>المهارات والكورسات | تبادل مهارات</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="{{ url_for('static', filename='img/logo-mark.ico') }}" rel="icon">
+    {% include 'partials/head.html' %}
+    <link href="{{ url_for('static', filename='common/site.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='project/project.css') }}" rel="stylesheet">
+</head>
+
+<body>
+    {% include 'partials/navbar.html' %}
+
+    <main class="container">
+        <header class="page-head">
+            <nav aria-label="breadcrumb">
+                <ol class="crumbs">
+                    <li><a href="{{ url_for('index') }}">الصفحه الرئيسيه</a></li>
+                    <li aria-current="page">المهارات والكورسات</li>
+                </ol>
+            </nav>
+            <h1>المهارات والكورسات</h1>
+            <p>هنا نعرض بعض الفيديوهات القصيره عن تطويرالمهارات</p>
+        </header>
+
+        <div class="page-flash">{% include 'partials/flash.html' %}</div>
+
+        <section class="section-tight">
+            {% if courses %}
+                <div class="listing-toolbar">
+                    <div class="filter-tabs" role="group" aria-label="تصفية حسب النوع">
+                        <button type="button" class="filter-tab active" data-filter="all"><i class="fas fa-th-large"></i> الكل <span class="count">{{ courses|length }}</span></button>
+                        <button type="button" class="filter-tab" data-filter="course"><i class="fas fa-book-open"></i> الكورسات <span class="count">{{ courses|selectattr(5, 'equalto', 'course')|list|length }}</span></button>
+                        <button type="button" class="filter-tab" data-filter="skill"><i class="fas fa-lightbulb"></i> المهارات <span class="count">{{ courses|selectattr(5, 'equalto', 'skill')|list|length }}</span></button>
+                    </div>
+                    <span class="listing-count">{{ courses|length }} عنصر منشور</span>
+                </div>
+                <div class="row g-4" id="courseList">
+                    {% for course in courses %}
+                        <div class="col-sm-6 col-lg-4 col-xl-3" data-type="{{ course[5] }}">
+                            <article class="course-card surface-card">
+                                <div class="course-media course-media--{{ course[5] }}">
+                                    <img src="{{ course[3] | image_url }}" alt="{{ course[1] }}" loading="lazy">
+                                    <span class="course-type">{{ submission_types[course[5]] }}</span>
+                                </div>
+                                <div class="course-body">
+                                    <h3>{{ course[1] }}</h3>
+                                    <p>{{ course[2] }}</p>
+                                    {% if course[6] or (course[4] and course[4] | video_embed) %}
+                                        <div class="course-footer">
+                                            <button type="button" class="btn btn-soft btn-sm" data-bs-toggle="modal" data-bs-target="#video-{{ course[0] }}">
+                                                <i class="fas fa-play"></i> شاهد الفيديو
+                                            </button>
+                                        </div>
+                                    {% elif course[4] %}
+                                        <div class="course-footer">
+                                            <a href="{{ course[4] }}" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm">
+                                                <i class="fas fa-external-link-alt"></i> شاهد الفيديو
+                                            </a>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </article>
+                        </div>
+                    {% endfor %}
+                </div>
+                {# One player window per course that has an uploaded video or a YouTube/Vimeo link. #}
+                {% for course in courses if course[6] or (course[4] and course[4] | video_embed) %}
+                    <div class="modal fade video-modal" id="video-{{ course[0] }}" tabindex="-1" aria-labelledby="video-title-{{ course[0] }}" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h2 class="modal-title" id="video-title-{{ course[0] }}">{{ course[1] }}</h2>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                                </div>
+                                <div class="modal-body">
+                                    {% with video_url=course[4], video_path=course[6] %}{% include 'partials/video_player.html' %}{% endwith %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+                <p class="filter-empty surface-card" id="filterEmpty" hidden>لا يوجد محتوى من هذا النوع بعد.</p>
+            {% else %}
+                <div class="empty-state surface-card">
+                    <span class="empty-icon"><i class="fas fa-video"></i></span>
+                    <p>No courses available.</p>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+
+    {% include 'partials/footer.html' %}
+
+    {% include 'partials/scripts.html' %}
+    <script src="{{ url_for('static', filename='project/project.js') }}"></script>
+</body>
+
+</html>

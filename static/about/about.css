@@ -1,0 +1,63 @@
+/* About page */
+
+.skills-panel {
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.skills-list {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+}
+
+.skill-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.45rem;
+}
+
+.skill-name {
+    font-weight: 600;
+    color: var(--ink-900);
+}
+
+.skill-value {
+    color: var(--ink-500);
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.progress {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--lav-2);
+    overflow: hidden;
+}
+
+/* Bars start empty and fill (from the right, in RTL) when about.js sets their width. */
+.progress .progress-bar {
+    width: 0;
+    border-radius: 999px;
+    transition: width 1.2s var(--ease);
+}
+
+/* Subject colours, softened to match the palette */
+.progress .bg-primary { background-color: var(--violet) !important; }
+.progress .bg-secondary { background-color: var(--plum-2) !important; }
+.progress .bg-success { background-color: #2E9E6E !important; }
+.progress .bg-danger { background-color: #D0574F !important; }
+.progress .bg-warning { background-color: var(--amber) !important; }
+.progress .bg-dark { background-color: var(--plum) !important; }
+.progress .bg-info { background-color: #3C8DDB !important; }
+
+.about-visual {
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    background: var(--lav-2);
+}
+
+.about-image {
+    max-height: 420px;
+}

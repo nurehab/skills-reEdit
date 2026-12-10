@@ -1,0 +1,169 @@
+/* Register page: split screen — form on the right, plum panel on the left (RTL) */
+
+body {
+    min-height: 100vh;
+    background: var(--page-bg);
+}
+
+.auth-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.auth-form-side {
+    display: grid;
+    place-items: center;
+    padding: 3rem 1.5rem;
+}
+
+.auth-inner {
+    width: 100%;
+    max-width: 460px;
+    display: grid;
+    gap: 1.5rem;
+}
+
+.auth-head h1 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.75rem, 3vw, 2.2rem);
+    font-weight: 700;
+}
+
+.auth-head p {
+    margin: 0;
+    color: var(--ink-500);
+}
+
+.auth-form {
+    display: grid;
+    gap: 1.1rem;
+}
+
+.auth-form .btn {
+    margin-top: 0.5rem;
+}
+
+/* Inputs with a leading icon (right side in RTL) and an optional trailing button */
+.input-icon {
+    position: relative;
+}
+
+.input-icon > .fa,
+.input-icon > .fas,
+.input-icon > .far {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    transform: translateY(-50%);
+    color: var(--ink-500);
+    pointer-events: none;
+}
+
+.input-icon .form-control {
+    padding-right: 44px;
+}
+
+.input-icon .form-control:has(+ .password-toggle) {
+    padding-left: 44px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    left: 8px;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ink-500);
+}
+
+.password-toggle:hover {
+    background: var(--lav-2);
+    color: var(--ink-900);
+}
+
+.field-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.auth-switch {
+    margin: 0;
+    text-align: center;
+    color: var(--ink-700);
+    font-weight: 600;
+}
+
+/* Plum side panel */
+.auth-panel {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 3rem;
+    background: var(--hero-gradient);
+    color: #fff;
+}
+
+.auth-panel-inner {
+    max-width: 480px;
+    margin-inline: auto;
+}
+
+.auth-panel-logo {
+    width: 96px;
+    height: 96px;
+    margin-bottom: 2rem;
+    border-radius: 24px;
+    box-shadow: 0 18px 36px -16px rgba(0, 0, 0, 0.6);
+}
+
+.auth-panel h2 {
+    margin-bottom: 1rem;
+    color: #fff;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.auth-panel p {
+    margin: 0;
+    color: #DCD2EE;
+    font-size: 1.05rem;
+}
+
+/* Empty field feedback (added by register.js) */
+.shake {
+    border-color: var(--danger);
+    animation: shake 0.3s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+}
+
+@media (max-width: 991.98px) {
+    .auth-page {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-panel {
+        display: none;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .field-row {
+        grid-template-columns: 1fr;
+    }
+}

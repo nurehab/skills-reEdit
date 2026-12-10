@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <title>الأعضاء | تبادل مهارات</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="{{ url_for('static', filename='img/logo-mark.ico') }}" rel="icon">
+    {% include 'partials/head.html' %}
+    <link href="{{ url_for('static', filename='common/site.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='members/members.css') }}" rel="stylesheet">
+</head>
+<body>
+    {% include 'partials/navbar.html' %}
+    {% set tones = ['', 'avatar--orange', 'avatar--sky', 'avatar--lilac'] %}
+
+    <main class="container">
+        <header class="page-head members-head">
+            <div>
+                <ol class="crumbs"><li><a href="{{ url_for('index') }}">الرئيسية</a></li><li aria-current="page">الأعضاء</li></ol>
+                <h1>اتعرّف على الأعضاء و<span class="text-brand">بادل مهاراتك</span></h1>
+                <p>كل عضو كاتب بيعرف يعمل إيه وعايز يتعلّم إيه. لاقي اللي يكمّلك وتواصل معاه.</p>
+            </div>
+            <div class="members-total"><b>{{ people|length }}</b><span>عضو</span></div>
+        </header>
+
+        <div class="page-flash">{% include 'partials/flash.html' %}</div>
+
+        {% if profile_missing %}
+            <div class="complete-note surface-card">
+                <span class="empty-icon"><i class="fas fa-user-edit"></i></span>
+                <div>
+                    <h2>كمّل ملفك علشان نلاقيلك الناس المناسبة</h2>
+                    <p>اكتب المهارات اللي بتعرفها واللي عايز تتعلّمها، وهنعرّفك مين يقدر يعلّمك ومين محتاج اللي انت بتعرفه.</p>
+                </div>
+                <a href="{{ url_for('profile') }}" class="btn btn-brand">كمّل ملفي <i class="fas fa-arrow-left"></i></a>
+            </div>
+        {% endif %}
+
+        <div class="toolbar surface-card">
+            <div class="search-field">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <label class="visually-hidden" for="memberSearch">ابحث عن عضو</label>
+                <input id="memberSearch" type="search" placeholder="ابحث بالاسم أو المدينة أو المهارة…" autocomplete="off">
+            </div>
+            {% if me %}
+                {% set n_teach = people|selectattr('teaches_me')|list|length %}
+                {% set n_learn = people|selectattr('learns_from_me')|list|length %}
+                {% set n_swap = people|selectattr('swap')|list|length %}
+                <div class="filter-bar" role="group" aria-label="تصفية الأعضاء">
+                    <button type="button" class="filter-tab active" data-filter="all">الكل <span class="count">{{ people|length }}</span></button>
+                    <button type="button" class="filter-tab" data-filter="swap"><i class="fas fa-exchange-alt"></i> تبادل مثالي <span class="count">{{ n_swap }}</span></button>
+                    <button type="button" class="filter-tab" data-filter="teach"><i class="fas fa-chalkboard-teacher"></i> يقدروا يعلّموني <span class="count">{{ n_teach }}</span></button>
+                    <button type="button" class="filter-tab" data-filter="learn"><i class="fas fa-hands-helping"></i> محتاجين مهاراتي <span class="count">{{ n_learn }}</span></button>
+                </div>
+            {% endif %}
+        </div>
+
+        {% if people %}
+            <p class="results-line" id="resultsLine" aria-live="polite"></p>
+            <div class="row g-4" id="memberGrid">
+                {% for p in people %}
+                    {% set u = p.row %}
+                    <div class="col-sm-6 col-lg-4 member-col"
+                         data-search="{{ u['name'] }} {{ u['city'] or '' }} {{ u['skills_offered'] or '' }} {{ u['skills_wanted'] or '' }}"
+                         data-teach="{{ 1 if p.teaches_me else 0 }}" data-learn="{{ 1 if p.learns_from_me else 0 }}" data-swap="{{ 1 if p.swap else 0 }}">
+                        <article class="member-card{% if p.swap %} is-swap{% endif %}">
+                            <a href="{{ url_for('member', user_id=u['id']) }}" class="member-card-link" aria-label="عرض ملف {{ u['name'] }}"></a>
+                            <div class="member-top">
+                                <span class="avatar member-avatar {{ tones[u['id'] % 4] }}">
+                                    {% if u['avatar_path'] %}<img src="{{ u['avatar_path'] | image_url }}" alt="" loading="lazy">{% else %}{{ u['name'] | initials }}{% endif %}
+                                </span>
+                                <div class="member-id">
+                                    <h3>{{ u['name'] }}</h3>
+                                    <span class="member-city">{% if u['city'] %}<i class="fas fa-map-marker-alt"></i> {{ u['city'] }}{% else %}&nbsp;{% endif %}</span>
+                                </div>
+                                {% if u['has_video'] %}<span class="video-badge" title="عنده فيديو"><i class="fas fa-play"></i></span>{% endif %}
+                            </div>
+
+                            {% if p.swap %}
+                                <p class="match match--swap"><i class="fas fa-exchange-alt"></i> تبادل مثالي: يعلّمك {{ p.teaches_me[0] }} وتعلّمه {{ p.learns_from_me[0] }}</p>
+                            {% elif p.teaches_me %}
+                                <p class="match"><i class="fas fa-chalkboard-teacher"></i> يقدر يعلّمك: {{ p.teaches_me|join('، ') }}</p>
+                            {% elif p.learns_from_me %}
+                                <p class="match match--soft"><i class="fas fa-hands-helping"></i> محتاج منك: {{ p.learns_from_me|join('، ') }}</p>
+                            {% endif %}
+
+                            {% set offered = u['skills_offered'] | skill_list %}
+                            {% set wanted = u['skills_wanted'] | skill_list %}
+                            <div class="skills-block">
+                                <span class="skills-label">بيعلّم</span>
+                                <div class="skills">
+                                    {% for s in offered[:4] %}<span class="skill">{{ s }}</span>{% else %}<span class="skill-none">لسه ما كتبش</span>{% endfor %}
+                                    {% if offered|length > 4 %}<span class="skill skill-more">+{{ offered|length - 4 }}</span>{% endif %}
+                                </div>
+                            </div>
+                            <div class="skills-block">
+                                <span class="skills-label">عايز يتعلّم</span>
+                                <div class="skills">
+                                    {% for s in wanted[:3] %}<span class="skill skill--want">{{ s }}</span>{% else %}<span class="skill-none">لسه ما كتبش</span>{% endfor %}
+                                    {% if wanted|length > 3 %}<span class="skill skill--want skill-more">+{{ wanted|length - 3 }}</span>{% endif %}
+                                </div>
+                            </div>
+                            <span class="member-go">شوف الملف <i class="fas fa-arrow-left"></i></span>
+                        </article>
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="empty-state surface-card" id="noResults" hidden>
+                <span class="empty-icon"><i class="fas fa-search"></i></span>
+                <h2>مفيش أعضاء مطابقين</h2>
+                <p>جرّب كلمة تانية أو اختار «الكل».</p>
+            </div>
+        {% else %}
+            <div class="empty-state surface-card">
+                <span class="empty-icon"><i class="fas fa-user-friends"></i></span>
+                <h2>لسه مفيش أعضاء تانيين</h2>
+                <p>أول ما حد يسجّل هيظهر هنا وتقدر تشوف ملفه وتتواصل معاه.</p>
+            </div>
+        {% endif %}
+    </main>
+
+    {% include 'partials/footer.html' %}
+    {% include 'partials/scripts.html' %}
+    <script src="{{ url_for('static', filename='members/members.js') }}"></script>
+</body>
+</html>

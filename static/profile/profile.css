@@ -1,0 +1,40 @@
+/* Edit my profile: details, skills I offer / want, and a video (link or upload). */
+
+.profile-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.profile-head > div { display: grid; gap: 10px; }
+.profile-form { display: grid; gap: 18px; max-width: 900px; padding-bottom: 56px; }
+
+.avatar-row { display: flex; align-items: center; gap: 18px; }
+.profile-avatar-edit { position: relative; width: 92px; height: 92px; flex: none; overflow: hidden; background: var(--vsoft); color: var(--violet-ink); font-size: 1.8rem; }
+.profile-avatar-edit img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.avatar-actions { display: grid; justify-items: start; gap: 6px; }
+.remove-check { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-500); font-size: 13.5px; cursor: pointer; }
+
+.readonly-box { padding: 10px 14px; border: 1px dashed var(--ink-300); border-radius: var(--radius); background: var(--lav-2); color: var(--ink-500); overflow-wrap: anywhere; }
+.text-teal { color: var(--violet-ink); }
+
+.switch-row { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid var(--ink-200); border-radius: var(--radius); background: var(--lav-2); cursor: pointer; }
+.switch-row input { position: absolute; opacity: 0; }
+.switch-row small { display: block; color: var(--ink-500); font-size: 13px; }
+.switch { position: relative; width: 42px; height: 24px; flex: none; margin-top: 2px; border-radius: 999px; background: var(--ink-300); transition: background-color var(--speed) var(--ease); }
+.switch::after { content: ''; position: absolute; top: 3px; right: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: var(--shadow-sm); transition: transform var(--speed) var(--ease); }
+.switch-row input:checked + .switch { background: var(--violet); }
+.switch-row input:checked + .switch::after { transform: translateX(-18px); }
+.switch-row input:focus-visible + .switch { outline: 3px solid var(--lav); outline-offset: 2px; }
+
+@media (max-width: 575.98px) {
+    .avatar-row { align-items: flex-start; }
+    .profile-avatar-edit { width: 72px; height: 72px; }
+}
+
+/* form blocks (skills has no shared ones) */
+.ltr { direction: ltr; unicode-bidi: embed; }
+.text-brand { color: var(--violet-ink); }
+.form-block { display: grid; gap: 16px; margin: 0; padding: 22px; border: 1px solid var(--ink-200); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-sm); }
+.form-block legend { float: none; display: flex; align-items: center; gap: 10px; width: auto; margin: 0 0 4px; padding: 0; font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--ink-900); }
+.block-num { width: 28px; height: 28px; display: inline-grid; place-items: center; border-radius: 50%; background: var(--violet); color: #fff; font-size: 13px; }
+.field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.form-error { color: var(--danger); font-size: 13px; font-weight: 600; }
+.form-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.mt-0 { margin-top: 0; }
+@media (max-width: 767.98px) { .field-grid { grid-template-columns: minmax(0, 1fr); } }

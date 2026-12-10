@@ -1,0 +1,68 @@
+/* Members list: search + match filters, one card per member with the skills they teach and want. */
+
+.members-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; }
+.members-head > div:first-child { display: grid; gap: 10px; }
+.members-total { display: grid; place-items: center; width: 96px; height: 96px; border: 1px solid var(--ink-200); border-radius: 50%; background: var(--vsoft); color: var(--violet-ink); text-align: center; box-shadow: var(--shadow-sm); }
+.members-total b { font-family: var(--font-display); font-size: 2rem; line-height: 1; }
+.members-total span { margin-top: -18px; font-size: 13px; font-weight: 700; }
+
+.complete-note { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 18px; padding: 18px 20px; border-color: var(--violet); }
+.complete-note > div { flex: 1; min-width: 220px; }
+.complete-note h2 { margin: 0 0 4px; font-size: 1.1rem; }
+.complete-note p { margin: 0; color: var(--ink-700); font-size: 14.5px; }
+.complete-note .empty-icon { margin: 0; }
+
+.toolbar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 18px; padding: 16px; }
+.search-field { display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 1px solid var(--ink-300); border-radius: var(--radius); background: var(--surface); }
+.search-field .fas { color: var(--ink-500); }
+.search-field input { flex: 1; min-width: 0; min-height: 46px; border: 0; background: transparent; color: var(--ink-900); font-family: var(--font); font-size: 16px; outline: 0; }
+.search-field:focus-within { border-color: var(--violet); box-shadow: 0 0 0 3px rgba(123, 63, 242, 0.16); }
+.filter-bar { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.results-line { margin: 0 0 14px; color: var(--ink-500); font-size: 14.5px; }
+#noResults { margin-top: 10px; }
+#memberGrid { padding-bottom: 56px; }
+
+.member-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+    padding: 20px;
+    border: 1px solid var(--ink-200);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    transition: transform var(--speed) var(--ease), box-shadow var(--speed) var(--ease), border-color var(--speed) var(--ease);
+}
+.member-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--ink-300); }
+.member-card.is-swap { border-color: var(--violet); box-shadow: 0 0 0 3px var(--vsoft); }
+.member-card-link { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.member-card-link:focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
+
+.member-top { display: flex; align-items: center; gap: 12px; }
+.member-avatar { position: relative; width: 56px; height: 56px; flex: none; overflow: hidden; font-size: 1.1rem; }
+.member-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.member-id { flex: 1; min-width: 0; }
+.member-id h3 { margin: 0; font-size: 1.08rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.member-city { color: var(--ink-500); font-size: 13px; }
+.member-city i { color: var(--violet-ink); font-size: 12px; }
+.video-badge { width: 30px; height: 30px; display: grid; place-items: center; flex: none; border-radius: 50%; background: var(--violet); color: #fff; font-size: 11px; }
+
+.match { margin: 0; padding: 8px 12px; border-radius: var(--radius); background: var(--vsoft); color: var(--violet-ink); font-size: 13.5px; font-weight: 600; line-height: 1.6; }
+.match--swap { background: var(--violet); color: #fff; }
+.match--soft { background: var(--lav-2); color: var(--ink-700); }
+.match i { margin-inline-end: 4px; }
+
+.skills-block { display: grid; gap: 6px; }
+.skills-label { color: var(--ink-500); font-size: 12.5px; font-weight: 600; }
+.skills { display: flex; flex-wrap: wrap; gap: 6px; }
+.skill { padding: 3px 10px; border: 1px solid var(--lav); border-radius: 999px; background: var(--vsoft); color: var(--violet-ink); font-size: 13px; }
+.skill--want { border-color: var(--ink-300); background: var(--surface); color: var(--ink-700); }
+.skill-more { font-weight: 700; }
+.skill-none { color: var(--ink-500); font-size: 13px; }
+.member-go { margin-top: auto; padding-top: 6px; color: var(--violet-ink); font-size: 14px; font-weight: 600; }
+
+/* skills-specific bits */
+.text-brand { color: var(--violet-ink); }
+.members-head h1, .member-id h3, .complete-note h2 { font-family: var(--font-display); }
+.filter-bar { display: flex; gap: 8px; }

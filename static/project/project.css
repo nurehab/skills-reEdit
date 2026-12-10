@@ -1,0 +1,98 @@
+/* Skills & courses page */
+
+.listing-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+}
+
+.listing-count {
+    color: var(--ink-500);
+    font-size: 13.5px;
+}
+
+.filter-empty {
+    margin-top: 1.5rem;
+    padding: 2rem;
+    text-align: center;
+    color: var(--ink-500);
+    font-weight: 600;
+}
+
+/* Skill-card: colored cover with the image, chip on the cover, body, dashed footer */
+.course-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform var(--speed) var(--ease), box-shadow var(--speed) var(--ease);
+}
+
+.course-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.course-media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+
+.course-media--course { background: linear-gradient(135deg, #6A3DE8, #9A6BFF); }
+.course-media--skill { background: linear-gradient(135deg, #1F7A75, #4DB3A8); }
+
+.course-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 400ms var(--ease);
+}
+
+.course-card:hover .course-media img {
+    transform: scale(1.04);
+}
+
+.course-type {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--plum);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.course-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 18px 16px;
+}
+
+.course-body h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.course-body p {
+    margin: 0;
+    color: var(--ink-700);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.course-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px dashed var(--ink-300);
+}

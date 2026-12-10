@@ -1,0 +1,196 @@
+/* Home page */
+
+/* ---------- Hero (full-width plum banner with violet glow) ---------- */
+.home-hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+    background: var(--hero-gradient);
+    color: #fff;
+}
+
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 1rem;
+    color: #CFC4E6;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.hero-eyebrow::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+}
+
+.hero-copy h1 {
+    margin-bottom: 1.1rem;
+    color: #fff;
+    font-size: clamp(2rem, 4.6vw, 3.25rem);
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.hero-accent {
+    color: #C9B3FF;
+}
+
+.hero-lead {
+    max-width: 560px;
+    margin-bottom: 2rem;
+    color: #DCD2EE;
+    font-size: 1.1rem;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-visual {
+    position: relative;
+    display: inline-block;
+    padding: 1.25rem;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hero-image {
+    max-height: 360px;
+}
+
+/* ---------- Feature cards (skill-card style: colored cover + body) ---------- */
+.feature-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform var(--speed) var(--ease), box-shadow var(--speed) var(--ease);
+}
+
+.feature-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.feature-media {
+    aspect-ratio: 16 / 9;
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+}
+
+.feature-media--violet { background: linear-gradient(135deg, #6A3DE8, #9A6BFF); }
+.feature-media--teal { background: linear-gradient(135deg, #1F7A75, #4DB3A8); }
+.feature-media--pink { background: linear-gradient(135deg, #A63A93, #D96BBF); }
+
+.feature-media img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 12px;
+    object-fit: contain;
+    box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.45);
+}
+
+.feature-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px;
+}
+
+.feature-body h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.feature-body .btn {
+    margin-top: auto;
+}
+
+/* ---------- Program cards (step-card style) ---------- */
+.program-card {
+    height: 100%;
+    padding: 22px;
+    transition: transform var(--speed) var(--ease), box-shadow var(--speed) var(--ease);
+}
+
+.program-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.program-icon {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 14px;
+    border-radius: 14px;
+    font-size: 1.05rem;
+}
+
+.program-icon--violet { background: var(--vsoft); color: var(--violet-ink); }
+.program-icon--teal { background: var(--teal-soft); color: var(--teal-ink); }
+.program-icon--amber { background: var(--amber-soft); color: var(--warn-ink); }
+
+.program-card h3 {
+    margin-bottom: 10px;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.program-list {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--ink-700);
+    font-size: 14.5px;
+}
+
+.program-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.program-list li::before {
+    content: "\f00c";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: 0.7rem;
+    color: var(--violet);
+}
+
+@media (max-width: 991.98px) {
+    .home-hero {
+        text-align: center;
+    }
+
+    .hero-lead {
+        margin-inline: auto;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .hero-eyebrow {
+        justify-content: center;
+    }
+
+    .hero-image {
+        max-height: 260px;
+    }
+}

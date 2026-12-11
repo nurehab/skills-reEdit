@@ -104,6 +104,15 @@
     gap: 0.6rem;
 }
 
+/* Phones turn numbers into links, so links here must stay light on the dark footer. */
+.footer-contact a {
+    color: #CFC4E6;
+}
+
+.footer-contact a:hover {
+    color: #fff;
+}
+
 .footer-contact .fa {
     width: 18px;
     color: #B9AED3;

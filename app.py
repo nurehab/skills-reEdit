@@ -36,7 +36,7 @@ app.config['UPLOAD_FOLDER'] = os.path.join(BASE_DIR, UPLOAD_FOLDER)
 
 # تحديد بيانات الأدمن
 ADMIN_EMAIL = 'admin@gmail.com'
-ADMIN_PASSWORD = '12345'
+ADMIN_PASSWORD = '123456'
 
 PASSWORD_HASH_PREFIXES = ('scrypt:', 'pbkdf2:')
 
